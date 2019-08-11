@@ -1,8 +1,8 @@
-**MET_ANNOT** uses `prodigal`, `kofamscan`, `interproscan`, `PROKKA`, `VirSorter`, `psortb`, `signalp`, and `KEGGDecoder`
+**FuncSanity** uses `prodigal`, `kofamscan`, `interproscan`, `PROKKA`, `VirSorter`, `psortb`, `signalp`, and `KEGGDecoder`
 to structurally and functionally annotate contig data. This will generate a final `BioMetaDB` project containing integrated 
 results of this pipeline. An additional `.tsv` output file is generated summarizing each "pipe" in the pipeline's config file.
 
-Most information is found in the [`MET_ANNOT.md`](https://github.com/cjneely10/BioMetaPipeline/blob/master/MET_ANNOT.md) page or on the [`3-Usage`](https://github.com/cjneely10/BioMetaPipeline/wiki/3-Usage) wiki page. Versioning used in the docker installation is provided here.
+Most information is found in the [`FuncSanity.md`](https://github.com/cjneely10/MetaSanity/blob/master/FuncSanity.md) page or on the [`3-Usage`](https://github.com/cjneely10/MetaSanity/wiki/3-Usage) wiki page. Versioning used in the docker installation is provided here.
 
 
 ### Computational complexity
@@ -34,7 +34,7 @@ Prodigal protein matches to PROKKA matches that overlap the original contig rang
 
 ### InterProScan 5.32 - *(n)* pipe tasks
 
-InterProScan allows for customizable protein domain identification using the APPLICATIONS command line flag (accessible through the `MET_ANNOT` config file). Each annotation is stored according to its index in the protein sequence.
+InterProScan allows for customizable protein domain identification using the APPLICATIONS command line flag (accessible through the `FuncSanity` config file). Each annotation is stored according to its index in the protein sequence.
 
 ### VirSorter v1.0.5 - *(2n)* pipe tasks
 

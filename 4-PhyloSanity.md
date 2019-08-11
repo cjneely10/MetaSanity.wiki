@@ -1,6 +1,6 @@
-**MET_EVAL** uses `CheckM`, `GTDBtk`, and `FastANI` to evaluate prokaryotic meta/genome completion, contamination,phylogeny, and redundancy. This will generate a final `BioMetaDB` project containing the results of this pipeline. An additional `.tsv` output file is generated.
+**PhyloSanity** uses `CheckM`, `GTDBtk`, and `FastANI` to evaluate prokaryotic meta/genome completion, contamination,phylogeny, and redundancy. This will generate a final `BioMetaDB` project containing the results of this pipeline. An additional `.tsv` output file is generated.
 
-Most information is found in the [`MET_EVAL.md`](https://github.com/cjneely10/BioMetaPipeline/blob/master/MET_EVAL.md) page or on the [`3-Usage`](https://github.com/cjneely10/BioMetaPipeline/wiki/3-Usage) wiki page. Versioning used in the docker installation is provided here.
+Most information is found in the [`PhyloSanity.md`](https://github.com/cjneely10/MetaSanity/blob/master/PhyloSanity.md) page or on the [`3-Usage`](https://github.com/cjneely10/MetaSanity/wiki/3-Usage) wiki page. Versioning used in the docker installation is provided here.
 
 ### Computational complexity
 

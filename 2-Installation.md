@@ -1,11 +1,11 @@
-**BioMetaPipeline** is available as source code and as a docker image. The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed. The docker image is useful for any system, but requires that the database files for each of the calling programs are downloaded on the user's system and that the files are accessible by the user.
+**MetaSanity** is available as source code and as a docker image. The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed. The docker image is useful for any system, but requires that the database files for each of the calling programs are downloaded on the user's system and that the files are accessible by the user.
 
 ## Docker Installation
 
 The script `download-data.py` at the top level of this repository can also be used to download each/all of the five databases below.
 <pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
 
-Download required BioMetaPipeline data
+Download required MetaSanity data
 Select from: gtdbtk,checkm,kofamscan,peptidase,virsorter
 
 optional arguments:
@@ -14,7 +14,7 @@ optional arguments:
   -o OUTDIR, --outdir OUTDIR
                         Directory for storing database files, default 'databases'</code></pre>
 
-The docker version of **BioMetaPipeline** requires that database files are downloaded for any program that uses an external database. Below are simplified instructions for downloading, extracting, and preparing any requisite data for users who do not wish to use to download script. See each program's main website for additional instructions.
+The docker version of **MetaSanity** requires that database files are downloaded for any program that uses an external database. Below are simplified instructions for downloading, extracting, and preparing any requisite data for users who do not wish to use to download script. See each program's main website for additional instructions.
 
 ### Data dependencies
 
@@ -30,7 +30,7 @@ The docker version of **BioMetaPipeline** requires that database files are downl
     - A single directory must contain the following database files:
         - dbCAN hmm profiles, available [here](http://csbl.bmb.uga.edu/dbCAN/download.php)
         - MEROPS hmm profiles, available [here](https://www.dropbox.com/s/8pskp3hlkdnt6zm/MEROPS.pfam.hmm?dl=0)
-        - [`merops-as-pfams.txt`](https://github.com/cjneely10/BioMetaPipeline/blob/master/Sample/Data/merops-as-pfams.txt)
+        - [`merops-as-pfams.txt`](https://github.com/cjneely10/MetaSanity/blob/master/Sample/Data/merops-as-pfams.txt)
 - [VirSorter](https://github.com/simroux/VirSorter)
     - `cd [virsorter-folder]`
     - `wget https://zenodo.org/record/1168727/files/virsorter-data-v2.tar.gz`
@@ -40,7 +40,7 @@ The docker version of **BioMetaPipeline** requires that database files are downl
 
 - [BioMetaDB](https://github.com/cjneely10/BioMetaDB)
     - Clone the program from Github and follow the directions on the README page to install **BioMetaDB**.
-- Download docker image using `docker pull cjneely10/biometapipeline:v0.0.3`.
+- Download docker image using `docker pull cjneely10/MetaSanity:v0.0.3`.
 - Save a copy of the `run_pipedm.py` script from this repository, found in its top directory.
 - Add the statement `alias pipedm="/path/to/run_pipedm.py"` to `~/.bashrc`.
 
@@ -76,7 +76,7 @@ The dependency list for this annotation suite is somewhat lengthy. Below are sim
 - External programs and their dependencies
     - [BioMetaDB](https://github.com/cjneely10/BioMetaDB)
         - Clone the program from Github and follow the directions on the README page to install **BioMetaDB**.
-    - [**MET_EVAL**](https://github.com/cjneely10/BioMetaPipeline/wiki/Usage)
+    - [**PhyloSanity**](https://github.com/cjneely10/MetaSanity/wiki/Usage)
         - [CheckM](https://github.com/Ecogenomics/CheckM)
             - `HMMER`, `prodigal`, and `pplacer` are required to be on the user's system path. Uses Python2.7 to run.
             - Use `checkm data setRoot` on precalulated data files, available through the `CheckM` website.
@@ -89,7 +89,7 @@ The dependency list for this annotation suite is somewhat lengthy. Below are sim
             - Given the python requirement, this program is best contained within a separate python environment.
         - [FastANI](https://github.com/ParBLiSS/FastANI)
             - Clone the program from Github and follow the directions within its `INSTALL.txt` file to compile.
-    - [**MET_ANNOT**](https://github.com/cjneely10/BioMetaPipeline/wiki/Usage)
+    - [**FuncSanity**](https://github.com/cjneely10/MetaSanity/wiki/Usage)
         - [diamond](https://github.com/bbuchfink/diamond)
             - Download and extract the binary from the Github page
         - Prodigal
@@ -109,11 +109,11 @@ The dependency list for this annotation suite is somewhat lengthy. Below are sim
             - `$HOME/prokka/bin/prokka --setupdb`
             - [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
         - [VirSorter](https://github.com/simroux/VirSorter)
-            - **BioMetaPipeline** uses the Docker v1.0.5 version of `virsorter`.
+            - **MetaSanity** uses the Docker v1.0.5 version of `virsorter`.
             - Download and extract the required databases that are listed on the program's website.
             - Run `docker pull simroux:virsorter:v1.0.5`.
         - [psortb](https://hub.docker.com/r/brinkmanlab/psortb_commandline)
-            - The commandline version of `psortb` is used in **BioMetaPipeline**.
+            - The commandline version of `psortb` is used in **MetaSanity**.
             - `sudo docker pull brinkmanlab/psortb_commandline:1.0.2`
             - Download the run script and change its file permissions
             - `wget https://raw.githubusercontent.com/brinkmanlab/psortb_commandline_docker/master/psortb && chmod +x psortb`
@@ -124,14 +124,14 @@ The dependency list for this annotation suite is somewhat lengthy. Below are sim
         - Required Data:
             - dbCAN hmm profiles, available [here](http://csbl.bmb.uga.edu/dbCAN/download.php)
             - MEROPS hmm profiles, available [here](https://www.dropbox.com/s/8pskp3hlkdnt6zm/MEROPS.pfam.hmm?dl=0)
-            - [`merops-as-pfams.txt`](https://github.com/cjneely10/BioMetaPipeline/blob/master/Sample/Data/merops-as-pfams.txt)
+            - [`merops-as-pfams.txt`](https://github.com/cjneely10/MetaSanity/blob/master/Sample/Data/merops-as-pfams.txt)
 
 ### Program installation
 
-Install **BioMetaPipeline** by cloning and building the project repository
+Install **MetaSanity** by cloning and building the project repository
 
 - Clone or download this repository
-- `cd /path/to/BioMetaPipeline`
+- `cd /path/to/MetaSanity`
 - `python3 setup.py build_ext --inplace`
-- `export PYTHONPATH=/path/to/BioMetaPipeline:$PYTHONPATH`
-- `alias pipedm="/path/to/BioMetaPipeline/pipedm.py"`
+- `export PYTHONPATH=/path/to/MetaSanity:$PYTHONPATH`
+- `alias pipedm="/path/to/MetaSanity/pipedm.py"`

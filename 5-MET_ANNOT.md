@@ -1,0 +1,49 @@
+**MET_ANNOT** uses `prodigal`, `kofamscan`, `interproscan`, `PROKKA`, `VirSorter`, `psortb`, `signalp`, and `KEGGDecoder`
+to structurally and functionally annotate contig data. This will generate a final `BioMetaDB` project containing integrated 
+results of this pipeline. An additional `.tsv` output file is generated summarizing each "pipe" in the pipeline's config file.
+
+Most information is found in the [`MET_ANNOT.md`](https://github.com/cjneely10/BioMetaPipeline/blob/master/MET_ANNOT.md) page or on the [`3-Usage`](https://github.com/cjneely10/BioMetaPipeline/wiki/3-Usage) wiki page. Versioning used in the docker installation is provided here.
+
+
+### Computational complexity
+
+A complete annotation pipeline will take approx. 1 hour per genome to complete, with the longest annotations occurring with use of `interproscan`.
+
+A simplified glance at the computational complexity of any algorithm can be calculated by adding the number of **pipe tasks** to complete. Each pipeline run also requires 7n start-up tasks and 2n exiting tasks (n = number of genomes).
+
+There will also likely be a number of procedural tasks to complete per genome run. Storing output to a **BioMetaDB** project requires an additional number of tasks and is included in all calculations.
+
+
+## Rationale
+
+A general note on annotations: some proteins may generate multiple annotations, particularly within interproscan and prokka. All overlapping regions which are identified with the same annotation are reduced to a single non-overlapping span and are stored in the annotation database.
+
+### Prodigal v2.6.3 - part of startup tasks
+
+Prodigal is used (by default in anonymous mode) to search for ORFs within the user-provided contigs. Predicted proteins are used in the downstream annotation analysis. Diamond v0.9.23.124 is used to identify coordinates on the original contigs that belong to these potential proteins for matches with an evalue &le; 1e-10 and a pident &ge; 98.5%.
+
+### KEGG Pathway annotation - *(n + 4)* pipe tasks
+
+KofamScan assigns KO numbers to prodigal proteins. This information is fed into BioData v.1.0.1 to determine completeness of metabolic pathways.
+
+### PROKKA v1.13.3 - *(4n)* pipe tasks
+
+PROKKA provides whole genome annotation of the original user-passed contigs. RNAMMER 1.2 can be optionally integrated.
+`diamond` is used to identify coordinates on the original contigs that belong to these PROKKA proteins for matches with an evalue &le; 1e-10 and a pident &ge; 98.5%.
+Prodigal protein matches to PROKKA matches that overlap the original contig ranges are given a PROKKA annotation. Each annotation is stored according to its index in the protein sequence.
+
+### InterProScan 5.32 - *(n)* pipe tasks
+
+InterProScan allows for customizable protein domain identification using the APPLICATIONS command line flag (accessible through the `MET_ANNOT` config file). Each annotation is stored according to its index in the protein sequence.
+
+### VirSorter v1.0.5 - *(2n)* pipe tasks
+
+VirSorter predits viral signatures in the contigs. Any contigs with a viral signature are stored. VirSorter provides phage and prophage predictions with varying confidence levels.
+
+### Peptidase - *(7n + 8)* pipe tasks
+
+The peptidase annotation pipeline incorporates the MEROPS database and uses PSORTb v.3.0 and HMMER 3.1b2 searches to identify extracellular peptidases. SignalP v4.1 can optionally be integrated to increase the number of possible annotations. This annotation also includes HMM searches for carbohydrate-binding enzymes.
+
+### Output - part of exiting tasks
+
+All annotation information is stored in a **BioMetaDB** project.

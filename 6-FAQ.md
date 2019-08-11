@@ -1,0 +1,20 @@
+Run into some trouble? This wiki page describes some common issues that may occur when using **BioMetaPipeline**.
+
+### Q: Why does the program seem to stall during the initial sequence reformatting?
+
+A: Parsing fasta files becomes incredibly slow when the individual fasta records are very long (>15 MBp). Consider splitting very long records into smaller sequences - for example, by breaking scaffolds. This slowdown will be addressed in the next update.
+
+### Q: Why do the names of my fasta sequences get changed?
+
+A: Certain annotation software suites require fasta ids that are &le; 20 characters long. If this is an issue, users are advised to adjust fasta record ids prior to running **BioMetaPipeline**. Note that descriptions are also omitted by default. The next update will allow for ids of any length and will integrate annotations into output fasta records.
+
+### Q: I created a config file and tried to run `MET_ANNOT`, but not all of the pipe sections in my config file ran properly. What happened?
+
+A: Two different kinds of errors may occur from the config file:
+
+1. An error message regarding a PATH variable prints to the screen. This issue only occurs on the source code installation (or if PATH variables were modified in the Docker installation), and is due to a program not existing for the specified variable. Use the bash command `which [program_name]` to identify the proper location of the PROGRAM that failed and try again.
+2. A pipe does not run. If a required section is missing from a particular pipe section of the config file, then the pipe will not run. The remaining valid pipe sections will be used to create the annotation pipeline. Ensure that all portions of the pipe sections are present and try again (see the sample config files that are packaged with this installation).
+
+### Q: CheckM failed when I ran `MET_EVAL`, but its database location is correctly set in my installation. It seems to stop midway through - why?
+
+A: CheckM allows for multithreading, and users must take care to set the number of threads they will launch to be less than or equal to the number of genomes they plan to analyze. Users should also be wary when using `pplacer_threads`, as these increase the overall memory footprint tremendously.

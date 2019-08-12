@@ -40,7 +40,7 @@ The docker version of **MetaSanity** requires that database files are downloaded
 
 - [BioMetaDB](https://github.com/cjneely10/BioMetaDB)
     - Clone the program from Github and follow the directions on the README page to install **BioMetaDB**.
-- Download docker image using `docker pull cjneely10/MetaSanity:v0.0.3`.
+- Download docker image using `docker pull cjneely10/MetaSanity:v0.1.0`.
 - Save a copy of the `run_pipedm.py` script from this repository, found in its top directory.
 - Add the statement `alias pipedm="/path/to/run_pipedm.py"` to `~/.bashrc`.
 

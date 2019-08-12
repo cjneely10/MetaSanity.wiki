@@ -18,3 +18,7 @@ A: Two different kinds of errors may occur from the config file:
 ### Q: CheckM failed when I ran `PhyloSanity`, but its database location is correctly set in my installation. It seems to stop midway through - why?
 
 A: CheckM allows for multithreading, and users must take care to set the number of threads they will launch to be less than or equal to the number of genomes they plan to analyze. Users should also be wary when using `pplacer_threads`, as these increase the overall memory footprint tremendously.
+
+### Q: I completed the `FuncSanity` pipeline and attempted to generate summaries of my results, but I only got output to the screen. What happened?
+
+A: Most likely you did not provide a table name when you requested the summary. The `SUMMARIZE` commands print database table metadata to screen by default. Ensure that you pass `-t <table-name>` in your `SUMMARIZE` command to save tsv and fasta files.

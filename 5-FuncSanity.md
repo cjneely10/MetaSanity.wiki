@@ -22,15 +22,15 @@ A general note on annotations: some proteins may generate multiple annotations, 
 
 Prodigal is used (by default in anonymous mode) to search for ORFs within the user-provided contigs. Predicted proteins are used in the downstream annotation analysis. Diamond v0.9.23.124 is used to identify coordinates on the original contigs that belong to these potential proteins for matches with an evalue &le; 1e-10 and a pident &ge; 98.5%.
 
+### PROKKA v1.13.3 - *(4n)* pipe tasks
+
+PROKKA provides whole genome annotation of the original user-passed contigs. Users may incorportate PROKKA annotations into their `prodigal` gene calls, or may choose to use PROKKA gene calls in all downstream analyses. RNAMMER 1.2 can be optionally integrated.
+`diamond` is used to identify coordinates on the original contigs that belong to these PROKKA proteins for matches with an evalue &le; 1e-10 and a pident &ge; 98.5%.
+Prodigal protein matches to PROKKA matches that overlap the original contig ranges are given a PROKKA annotation. Each annotation is stored according to its index in the protein sequence.
+
 ### KEGG Pathway annotation - *(n + 4)* pipe tasks
 
 KofamScan assigns KO numbers to prodigal proteins. This information is fed into BioData v.1.0.1 to determine completeness of metabolic pathways.
-
-### PROKKA v1.13.3 - *(4n)* pipe tasks
-
-PROKKA provides whole genome annotation of the original user-passed contigs. RNAMMER 1.2 can be optionally integrated.
-`diamond` is used to identify coordinates on the original contigs that belong to these PROKKA proteins for matches with an evalue &le; 1e-10 and a pident &ge; 98.5%.
-Prodigal protein matches to PROKKA matches that overlap the original contig ranges are given a PROKKA annotation. Each annotation is stored according to its index in the protein sequence.
 
 ### InterProScan 5.32 - *(n)* pipe tasks
 

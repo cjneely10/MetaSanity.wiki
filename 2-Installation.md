@@ -1,8 +1,10 @@
-**MetaSanity** is available as source code and as a docker image. The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed. The docker image is useful for any system, but requires that the database files for each of the calling programs are downloaded on the user's system and that the files are accessible by the user.
+**MetaSanity** is available as a docker image and as source code. The docker image is useful for any system, but requires that the database files for each of the calling programs are downloaded on the user's system and that the files are accessible by the user. A script is available to automate this database download process.
+
+The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed.
 
 ## Docker Installation
 
-The script `download-data.py` at the top level of this repository can also be used to download each/all of the five databases below.
+The script `download-data.py` at the top level of this repository is available to easily download all needed database files.
 <pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
 
 Download required MetaSanity data
@@ -46,7 +48,7 @@ The docker version of **MetaSanity** requires that database files are downloaded
 
 ### Optional programs
 
-- [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp)
+- [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp) may optionally be installed.
     - Install if using Peptidase pipeline. Accept the user-agreement and download, following the website's installation instructions.
     - In the `signalp` script in the signalp-4.1 folder, edit the full path to the signalp-4.1 directory to be `/home/appuser/signalp`.
 - [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
@@ -54,11 +56,12 @@ The docker version of **MetaSanity** requires that database files are downloaded
     - Change the `$HMMSEARH_BINARY` variable to equal `/usr/bin/hmmsearch`.
     - Change the `$PERL` variable to equal `/usr/bin/hmmsearch`.
     - Replace lines 94 and 95 (assigning `$TEMP_WORKING_DIR`) with `$TEMP_WORKING_DIR = "/home/appuser/rnammer_tmp/";`
-- [InterProscan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload)
+- [InterProscan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
+    - Ensure that the java path variable in `interproscan.sh` reads as `/usr/bin/java`.
 
 ## Source Code Installation
 
-The dependency list for this annotation suite is somewhat lengthy. Below are simplified instructions for downloading and installing each dependency. See each program's main website for additional instructions.
+The dependency list for this installation is somewhat lengthy. Below are simplified instructions for downloading and installing each dependency. See each program's main website for additional instructions.
 
 ### Dependencies
 

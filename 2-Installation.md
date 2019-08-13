@@ -1,8 +1,20 @@
-**MetaSanity** is available as a docker image and as source code. The docker image is useful for any system, but requires that the database files for each of the calling programs are downloaded on the user's system and that the files are accessible by the user. A script is available to automate this database download process.
+**MetaSanity** is available as a docker image and as source code. The docker image requires that several necessary database files are downloaded on the user's system and that the files are accessible by the user.
+A script is available to automate this database download process.
 
 The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed.
 
+This wiki will address the installation of the Docker version of **MetaSanity**.
+
 ## Docker Installation
+
+### Program installation
+
+- [BioMetaDB](https://github.com/cjneely10/BioMetaDB)
+    - Clone the program from Github and follow the directions on the README page to install **BioMetaDB**.
+- Download docker image using `docker pull cjneely10/MetaSanity:v0.1.0`.
+- Download the config files in `Sample/Config/Docker`.
+- Save a copy of the `run_pipedm.py` script from this repository, found in its top directory.
+- Add the statement `alias pipedm="/path/to/run_pipedm.py"` to `~/.bashrc`.
 
 The script `download-data.py` at the top level of this repository is available to easily download all needed database files.
 <pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
@@ -16,18 +28,24 @@ optional arguments:
   -o OUTDIR, --outdir OUTDIR
                         Directory for storing database files, default 'databases'</code></pre>
 
-The docker version of **MetaSanity** requires that database files are downloaded for any program that uses an external database. Below are simplified instructions for downloading, extracting, and preparing any requisite data for users who do not wish to use to download script. See each program's main website for additional instructions.
+The docker version of **MetaSanity** requires several database downloads. Below are simplified instructions for downloading, extracting, and preparing these databases for users who do not wish to use to download script. See each program's main website for additional instructions.
 
 ### Data dependencies
 
 - [GTDBtk](https://github.com/Ecogenomics/GTDBTk)
-    - Download and extract the `.tar.gz` file to its own directory.
+    - Download and extract the `.tar.gz`.
     - `wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdbtk_r89_data.tar.gz`
-    - `tar -xvzf gtdbtk_r89_data.tar.gz`
+    - `tar -xzf gtdbtk_r89_data.tar.gz`
 - [CheckM](https://data.ace.uq.edu.au/public/CheckM_databases/)
-    - Download the `.tar.gz` file and extract to its own directory.
+    - Download and extract the `.tar.gz` file.
+    - `wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz`
+    - `tar -xzf checkm_data_2015_01_16.tar.gz`
 - [kofamscan](ftp://ftp.genome.jp/pub/db/kofam/)
     - Download `ko_list.gz` and `profiles.tar.gz` and extract to its own directory.
+    - `wget ftp://ftp.genome.jp/pub/db/kofam/profiles.tar.gz`
+    - `tar -xzf profiles.tar.gz`
+    - `wget ftp://ftp.genome.jp/pub/db/kofam/ko_list.gz`
+    - `gunzip ko_list.gz`
 - Peptidase
     - A single directory must contain the following database files:
         - dbCAN hmm profiles, available [here](http://csbl.bmb.uga.edu/dbCAN/download.php)
@@ -36,20 +54,12 @@ The docker version of **MetaSanity** requires that database files are downloaded
 - [VirSorter](https://github.com/simroux/VirSorter)
     - `cd [virsorter-folder]`
     - `wget https://zenodo.org/record/1168727/files/virsorter-data-v2.tar.gz`
-    - `tar -xvzf virsorter-data-v2.tar.gz`
+    - `tar -xzf virsorter-data-v2.tar.gz`
 
-### Program installation
-
-- [BioMetaDB](https://github.com/cjneely10/BioMetaDB)
-    - Clone the program from Github and follow the directions on the README page to install **BioMetaDB**.
-- Download docker image using `docker pull cjneely10/MetaSanity:v0.1.0`.
-- Save a copy of the `run_pipedm.py` script from this repository, found in its top directory.
-- Add the statement `alias pipedm="/path/to/run_pipedm.py"` to `~/.bashrc`.
-
-### Optional programs
+### Recommended programs
 
 - [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp) may optionally be installed.
-    - Install if using Peptidase pipeline. Accept the user-agreement and download, following the website's installation instructions.
+    - Install if using Peptidase determining step of the pipeline. Accept the user-agreement and download, following the website's installation instructions.
     - In the `signalp` script in the signalp-4.1 folder, edit the full path to the signalp-4.1 directory to be `/home/appuser/signalp`.
 - [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
     - In the `rnammer` script in the rnammer-1.2.src folder, edit the `$INSTALL_PATH` variable to equal `/home/appuser/rnammer`.

@@ -1,6 +1,6 @@
-**FuncSanity** uses `prodigal`, `kofamscan`, `interproscan`, `PROKKA`, `VirSorter`, `psortb`, `signalp`, and `KEGGDecoder`
-to structurally and functionally annotate contig data. This will generate a final `BioMetaDB` project containing integrated 
-results of this pipeline. An additional `.tsv` output file is generated summarizing each "pipe" in the pipeline's config file.
+**FuncSanity** by default uses `prodigal`, `kofamscan`, `interproscan`, `PROKKA`, `VirSorter`, `psortb`, and `KEGGDecoder`
+to structurally and functionally annotate contig data. This will generate a final queryable database project containing integrated 
+results of this pipeline. An additional tab-delimited file is generated summarizing each genome output in the workflow.
 
 Most information is found in the [`FuncSanity.md`](https://github.com/cjneely10/MetaSanity/blob/master/FuncSanity.md) page or on the [`3-Usage`](https://github.com/cjneely10/MetaSanity/wiki/3-Usage) wiki page. Versioning used in the docker installation is provided here.
 
@@ -24,26 +24,26 @@ Prodigal is used (by default in anonymous mode) to search for ORFs within the us
 
 ### PROKKA v1.13.3 - *(4n)* pipe tasks
 
-PROKKA provides whole genome annotation of the original user-passed contigs. Users may incorportate PROKKA annotations into their `prodigal` gene calls, or may choose to use PROKKA gene calls in all downstream analyses. RNAMMER 1.2 can be optionally integrated.
+PROKKA provides whole genome annotation of the microbial genomes. Users may incorporate PROKKA annotations into their `prodigal` gene calls, or may choose to use PROKKA gene calls in all downstream analyses. RNAMMER 1.2 can be optionally integrated to detect rRNA sequecnes. Please see our note about RNAmmer and installation of this program.
 `diamond` is used to identify coordinates on the original contigs that belong to these PROKKA proteins for matches with an evalue &le; 1e-10 and a pident &ge; 98.5%.
 Prodigal protein matches to PROKKA matches that overlap the original contig ranges are given a PROKKA annotation. Each annotation is stored according to its index in the protein sequence.
 
 ### KEGG Pathway annotation - *(n + 4)* pipe tasks
 
-KofamScan assigns KO numbers to prodigal proteins. This information is fed into BioData v.1.0.1 to determine completeness of metabolic pathways.
+KofamScan assigns KO numbers to predicted coding sequences. This information is fed into KEGG-Decoder v.1.0.1 to determine completeness of certain predetermined metabolic pathways.
 
 ### InterProScan 5.32 - *(n)* pipe tasks
 
-InterProScan allows for customizable protein domain identification using the APPLICATIONS command line flag (accessible through the `FuncSanity` config file). Each annotation is stored according to its index in the protein sequence.
+InterProScan allows for customizable protein domain identification.
 
 ### VirSorter v1.0.5 - *(2n)* pipe tasks
 
-VirSorter predits viral signatures in the contigs. Any contigs with a viral signature are stored. VirSorter provides phage and prophage predictions with varying confidence levels.
+VirSorter predicts viral signatures. Contigs with a predicted viral signature are stored. VirSorter provides phage and prophage predictions with varying confidence levels.
 
-### Peptidase - *(7n + 8)* pipe tasks
+### Extracellular peptidase and carbohydrate-active enzyme annotations - *(7n + 8)* pipe tasks
 
-The peptidase annotation pipeline incorporates the MEROPS database and uses PSORTb v.3.0 and HMMER 3.1b2 searches to identify extracellular peptidases. SignalP v4.1 can optionally be integrated to increase the number of possible annotations. This annotation also includes HMM searches for carbohydrate-binding enzymes.
+The extracellular peptidase annotation pipeline determine putative peptidases with an HMMER (v3.1b2) search against the MEROPS database. Putative peptidases are screened for predicted extracellular localization using PSORTb v.3.0. Optionally, SignalP v4.1 can be integrated to identify proteins lacking PSORTb localization. Please see our note about SignalP and installation of this program. Predicted proteins will be assigned CAZy identifiers based on an HMMER search of the dbCAN database.
 
 ### Output - part of exiting tasks
 
-All annotation information is stored in a **BioMetaDB** project.
+All annotation information is stored in a queryable database project.

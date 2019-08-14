@@ -22,7 +22,7 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 ### First time user
 
 - Docker installation
-    - In the calling script `run_pipedm.py`, edit the 7-9 path variables at the top of the script. If a particular program will not be used, provide any valid path on the host system.
+    - Users must provide paths to where database files are stored on their systems in the `run_pipedm.py` script. If the `download-data.py` script was used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, provide any valid path on the host system.
 - Ensure that all dependencies for your version are installed.
 
 ## Evaluate genome set with **PhyloSanity**

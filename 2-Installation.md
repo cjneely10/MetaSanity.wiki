@@ -28,7 +28,7 @@ optional arguments:
   -o OUTDIR, --outdir OUTDIR
                         Directory for storing database files, default 'databases'</code></pre>
 
-The docker version of **MetaSanity** requires several database downloads. Below are simplified instructions for downloading, extracting, and preparing these databases for users who do not wish to use to download script. See each program's main website for additional instructions.
+The docker version of **MetaSanity** requires several database downloads. Below are simplified instructions for downloading, extracting, and preparing these databases for users who do not wish to use the download script. See each program's main website for additional instructions.
 
 ### Data dependencies
 

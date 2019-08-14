@@ -14,6 +14,7 @@ This wiki will address the installation of the Docker version of **MetaSanity**.
 - Download docker image using `docker pull cjneely10/MetaSanity:v0.1.0`.
 - Download the config files in `Sample/Config/Docker`.
 - Save a copy of the `run_pipedm.py` script from this repository, found in its top directory.
+    - Users must provide paths to where database files are stored on their systems in the `run_pipedm.py` script. If the `download-data.py` script was used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, provide any valid path on the host system
 - Add the statement `alias pipedm="/path/to/run_pipedm.py"` to `~/.bashrc`.
 
 The script `download-data.py` at the top level of this repository is available to easily download all needed database files.

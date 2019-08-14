@@ -22,7 +22,8 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 ### First time user
 
 - Docker installation
-    - Users must provide paths to where database files are stored on their systems in the `run_pipedm.py` script. If the `download-data.py` script was used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, provide any valid path on the host system.
+    - Users must provide paths to where database files are stored on their systems in the `MetaSanity.py` script. If the `download-data.py` script was used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, provide any valid path on the host system.
+    - Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow provided instructions on configuring binaries.
 - Ensure that all dependencies for your version are installed.
 
 ## Evaluate genome set with **PhyloSanity**
@@ -34,7 +35,7 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
     2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
     3. **Source code installation** - ensure that all PATH, DATA, and DATA\_DICT variables are valid, and adjust flags and filters as needed.
 5. Run **PhyloSanity** using the command:
-	1. `pipedm -c Example_eval.ini -d /path/to/Example/genomes/ -o Example -b ExampleSet PhyloSanity 2>eval.log`
+	1. `MetaSanity -c Example_eval.ini -d /path/to/Example/genomes/ -o Example -b ExampleSet PhyloSanity 2>eval.log`
 	2. This will run the `PhyloSanity` pipeline on the genome set and generate an output directory named `Example`. The **BioMetaDB** project will be named `ExampleSet`, overriding any name that is present in the config file. Omit this argument if desired. Log statements will be saved to `eval.log`.
 	3. See `PhyloSanity.md` for more specific info regarding output and runtime.
 
@@ -59,7 +60,7 @@ AND is_contaminated == FALSE"`
     2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
     3. **Source code installation** - ensure that all PATH, DATA, and DATA\_DICT variables are valid, and adjust flags and filters as needed.
 3. Run the annotation suite using the command - include `-t type_file.list` if needed:
-	1. `pipedm -c Example_annot.ini -d /path/to/HQNR/ -o Example -b ExampleSet FuncSanity 2>annot.log`
+	1. `MetaSanity -c Example_annot.ini -d /path/to/HQNR/ -o Example -b ExampleSet FuncSanity 2>annot.log`
 	2. This will run the `FuncSanity` pipeline on the HQNR genome set and update the output directory `Example`. It will also update the **BioMetaDB** project `ExampleSet`. Log statements will be saved to `annot.log`.
 	3. See `FuncSanity.md` for more specific info regarding output and runtime.
 

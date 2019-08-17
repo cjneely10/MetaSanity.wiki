@@ -28,7 +28,7 @@ optional arguments:
   -o OUTDIR, --outdir OUTDIR
                         Directory for storing database files, default 'databases'</code></pre>
 
-Users must provide paths to where database files are stored on their systems in the `MetaSanity.py` script. If the `download-data.py` script will used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, provide any valid path on the host system. Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow provided instructions on configuring binaries.
+Users must provide paths to where database files are stored on their systems in the `MetaSanity.py` script. If the `download-data.py` script will used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, leave the default value, or provide any valid path on the host system. Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow provided instructions on configuring binaries.
 
 The docker version of **MetaSanity** requires several database downloads. Below are simplified instructions for downloading, extracting, and preparing these databases for users who do not wish to use the download script. See each program's main website for additional instructions.
 

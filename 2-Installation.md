@@ -6,17 +6,22 @@ The source code works with existing installations of the program dependencies, a
 This wiki will address the installation of the Docker version of **MetaSanity**.
 
 ## Docker Installation
+Download the install script from this repository using `wget https://github.com/cjneely10/MetaSanity/blob/master/install.py`.
+This script requires `python3` and the `argparse` package. `wget`, `git`, `docker`, and `pip3` are also required.
+The default download is the Docker version.
 
-### Program installation
+<pre><code>usage: install.py [-h] -o OUTDIR [-v VERSION]
 
-- [BioMetaDB](https://github.com/cjneely10/BioMetaDB)
-    - Clone the program from Github and follow the directions on the README page to install **BioMetaDB**.
-- Download docker image using `docker pull cjneely10/MetaSanity:v0.1.0`.
-- Download the config files in `Sample/Config/Docker`.
-- Save a copy of the `MetaSanity.py` script from this repository, found in its top directory.
-- Add the statement `alias MetaSanity="/path/to/MetaSanity.py"` to `~/.bashrc`.
+Download MetaSanity package
 
-The script `download-data.py` at the top level of this repository is available to easily download all needed database files.
+optional arguments:
+  -h, --help            show this help message and exit
+  -o OUTDIR, --outdir OUTDIR
+                        Location to which to download MetaSanity package
+  -v VERSION, --version VERSION
+                        Default: docker</code></pre>
+
+The script `download-data.py` in the program package is available to easily download all needed database files.
 <pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
 
 Download required MetaSanity data

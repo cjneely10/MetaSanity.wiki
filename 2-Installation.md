@@ -8,7 +8,7 @@ This wiki will address the installation of the Docker version of **MetaSanity**.
 ## Docker Installation
 Download the install script from this repository.
 
-`wget https://github.com/cjneely10/MetaSanity/blob/master/install.py`
+`wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py`
 
 This script requires `python3` and the `argparse` package. `wget`, `git`, `docker`, and `pip3` are also required.
 

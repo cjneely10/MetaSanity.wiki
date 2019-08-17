@@ -8,9 +8,10 @@ This wiki will address the installation of the Docker version of **MetaSanity**.
 ## Docker Installation
 Download the install script from this repository.
 
-`wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py`
+`wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py && chmod +x install.py`
 
 This script requires `python3` and the `argparse` package. `wget`, `git`, `docker`, and `pip` are also required.
+Run the install script to download **MetaSanity**. For example, `./install.py -o MetaSanity`.
 
 <pre><code>usage: install.py [-h] -o OUTDIR [-v VERSION]
 
@@ -23,7 +24,11 @@ optional arguments:
   -v VERSION, --version VERSION
                         Default: docker</code></pre>
 
+The `install.py` script may now be deleted.
+Change directory into the MetaSanity download location. For example, `cd /path/to/MetaSanity`.
+
 The script `download-data.py` in the program package is available to easily download all needed database files.
+
 <pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
 
 Download required MetaSanity data

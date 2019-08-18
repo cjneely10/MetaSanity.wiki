@@ -25,9 +25,10 @@ optional arguments:
                         Default: docker</code></pre>
 
 The `install.py` script may now be deleted.
-Change directory into the MetaSanity download location. For example, `cd /path/to/MetaSanity`.
+Change directory into the MetaSanity download location. For example, `cd MetaSanity`.
 
 The script `download-data.py` in the program package is available to easily download all needed database files.
+For example, `./download-data.py`.
 
 <pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
 
@@ -40,11 +41,25 @@ optional arguments:
   -o OUTDIR, --outdir OUTDIR
                         Directory for storing database files, default 'databases'</code></pre>
 
-Users must provide paths to where database files are stored on their systems in the `MetaSanity.py` script. If the `download-data.py` script will used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, leave the default value, or provide any valid path on the host system. Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow provided instructions on configuring binaries.
+In the `MetaSanity.py` script, change the value of the variable `DOWNLOAD_DIRECTORY` to be the location of the database download. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity/databases"`.
 
-The docker version of **MetaSanity** requires several database downloads. Below are simplified instructions for downloading, extracting, and preparing these databases for users who do not wish to use the download script. See each program's main website for additional instructions.
+### Recommended programs
+Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow the instructions below to configure these programs' binaries.
+If a particular program will not be used, leave the default value, or provide any valid path on the host system.
+
+- [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp) may optionally be installed.
+    - Install if using Peptidase determining step of the pipeline. Accept the user-agreement and download, following the website's installation instructions.
+    - In the `signalp` script in the signalp-4.1 folder, edit the full path to the signalp-4.1 directory to be `/home/appuser/signalp`.
+- [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
+    - In the `rnammer` script in the rnammer-1.2.src folder, edit the `$INSTALL_PATH` variable to equal `/home/appuser/rnammer`.
+    - Change the `$HMMSEARH_BINARY` variable to equal `/usr/bin/hmmsearch`.
+    - Change the `$PERL` variable to equal `/usr/bin/hmmsearch`.
+    - Replace lines 94 and 95 (assigning `$TEMP_WORKING_DIR`) with `$TEMP_WORKING_DIR = "/home/appuser/rnammer_tmp/";`
+- [InterProscan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
+    - Ensure that the java path variable in `interproscan.sh` reads as `/usr/bin/java`.
 
 ### Data dependencies
+Below are simplified instructions for downloading, extracting, and preparing all required databases for users who do not wish to use the download script. See each program's main website for additional instructions. When configuring `MetaSanity.py`, edit each path variable individually with the location of each database on the file system.
 
 - [GTDBtk](https://github.com/Ecogenomics/GTDBTk)
     - Download and extract the `.tar.gz`.
@@ -69,19 +84,6 @@ The docker version of **MetaSanity** requires several database downloads. Below 
     - `cd [virsorter-folder]`
     - `wget https://zenodo.org/record/1168727/files/virsorter-data-v2.tar.gz`
     - `tar -xzf virsorter-data-v2.tar.gz`
-
-### Recommended programs
-
-- [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp) may optionally be installed.
-    - Install if using Peptidase determining step of the pipeline. Accept the user-agreement and download, following the website's installation instructions.
-    - In the `signalp` script in the signalp-4.1 folder, edit the full path to the signalp-4.1 directory to be `/home/appuser/signalp`.
-- [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
-    - In the `rnammer` script in the rnammer-1.2.src folder, edit the `$INSTALL_PATH` variable to equal `/home/appuser/rnammer`.
-    - Change the `$HMMSEARH_BINARY` variable to equal `/usr/bin/hmmsearch`.
-    - Change the `$PERL` variable to equal `/usr/bin/hmmsearch`.
-    - Replace lines 94 and 95 (assigning `$TEMP_WORKING_DIR`) with `$TEMP_WORKING_DIR = "/home/appuser/rnammer_tmp/";`
-- [InterProscan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
-    - Ensure that the java path variable in `interproscan.sh` reads as `/usr/bin/java`.
 
 ## Source Code Installation
 

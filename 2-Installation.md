@@ -11,7 +11,7 @@ Download the install script from this repository.
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py && chmod +x install.py`
 
 This script requires `python3` and the `argparse` package. `wget`, `git`, `docker`, and `pip` are also required.
-Run the install script to download **MetaSanity**. For example, `./install.py -o MetaSanity`.
+Run the install script to download **MetaSanity**. For example, `./install.py`.
 
 <pre><code>usage: install.py [-h] -o OUTDIR [-v VERSION]
 
@@ -20,7 +20,7 @@ Download MetaSanity package
 optional arguments:
   -h, --help            show this help message and exit
   -o OUTDIR, --outdir OUTDIR
-                        Location to which to download MetaSanity package
+                        Location to which to download MetaSanity package, default MetaSanity
   -v VERSION, --version VERSION
                         Default: docker</code></pre>
 

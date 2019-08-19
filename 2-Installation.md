@@ -59,9 +59,10 @@ If a particular program will not be used, leave the default value, or provide an
     - Ensure that the java path variable in `interproscan.sh` reads as `/usr/bin/java`.
 
 ### Optional installation
-Add an alias to the user's `.bashrc` file to easily call the program.
+Add an alias to the user's `.bashrc` file to easily call the program. Also, add an alias for accessing **BioMetaDB**, the SQL interface behind **MetaSanity**.
 
 `alias MetaSanity="python3 /path/to/MetaSanity/MetaSanity.py"`
+`alias dbdm="python3 /path/to/MetaSanity/BioMetaDB/dbdm.py"`
 
 Restart the bash session to initialize this change.
 

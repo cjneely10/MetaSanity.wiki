@@ -22,3 +22,7 @@ A: CheckM allows for multithreading, and users must take care to set the number 
 ### Q: I completed the `FuncSanity` pipeline and attempted to generate summaries of my results, but I only got output to the screen. What happened?
 
 A: Most likely you did not provide a table name when you requested the summary. The `SUMMARIZE` commands print database table metadata to screen by default. Ensure that you pass `-t <table-name>` in your `SUMMARIZE` command to save tsv and fasta files.
+
+### Q: I ran `FuncSanity` with the `--prokka` flag, but I got a bunch of errors and the pipeline crashed. What could be the issue?
+
+A: Check that the `PROKKA` section of your pipeline's config file is not missing or commented out. If using PROKKA gene calls in the remaining downstream analysis, then users must ensure that the corresponding section is valid in the config file.

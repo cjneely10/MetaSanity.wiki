@@ -29,7 +29,7 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 ## Evaluate genome set with **PhyloSanity**
 
 2. Create a directory that will store all output of the pipeline, for example `mkdir Project_Sanity && cd Project_Sanity`. **MetaSanity** uses a configuration (config) file to set the parameters used by each program in the workflow. This provides an easy way to document and track parameters used. Use descriptive names for easy recovery of the workflow.
-3. Copy the default config file from `Sample/Config` for your installation to the project directory and rename using `cp /path/to/Sample/Config/PhyloSanity.ini /path/to/project_dir/Example_eval.ini`
+3. Copy the default config file from `Config/` for your installation to the project directory and rename using `cp /path/to/Config/PhyloSanity.ini /path/to/project_dir/Example_eval.ini`
 4. Editing the config file can be used to add or remove parameters for each step. The default values correspond to values used in testing.
     1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file. Much more information is available in `PhyloSanity.md`.
     2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
@@ -53,7 +53,7 @@ AND is_contaminated == FALSE"`
 
 ## Annotate the HQNR genomes with **FuncSanity**
 
-1. Copy the default **FuncSanity** config file from `Sample/Config` for your installation to the project directory and rename using `cp /path/to/Sample/Config/FuncSanity.ini /path/to/project_dir/Example_annot.ini`
+1. Copy the default **FuncSanity** config file from `Config/` for your installation to the project directory and rename using `cp /path/to/Config/FuncSanity.ini /path/to/project_dir/Example_annot.ini`
 2. If your dataset contains genomes for archaea or gram positive bacteria, generate a `type_file` that includes these genomes. See `FuncSanity.md` for more information. **PhyloSanity** can be used to split HQNR genomes into multiple subsets of genomes for different config workflows.
 3. Editing the config file can be used to add or remove parameters for each step. The default values correspond to values used in testing.
 	1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file.

@@ -58,6 +58,13 @@ If a particular program will not be used, leave the default value, or provide an
 - [InterProscan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
     - Ensure that the java path variable in `interproscan.sh` reads as `/usr/bin/java`.
 
+### Optional installation
+Add an alias to the user's `.bashrc` file to easily call the program.
+
+`alias MetaSanity="python3 /path/to/MetaSanity/MetaSanity.py"`
+
+Restart the bash session to initialize this change.
+
 ### Data dependencies
 Below are simplified instructions for downloading, extracting, and preparing all required databases for users who do not wish to use the download script. See each program's main website for additional instructions. When configuring `MetaSanity.py`, edit each path variable individually with the location of each database on the file system.
 

@@ -19,19 +19,13 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 2. Run the **FuncSanity** pipeline to annotate the HQNR genomes.
 3. Generate tab-delimited summary output for the HQNR genomes.
 
-### First time user
-
-- Docker installation
-    - Users must provide paths to where database files are stored on their systems in the `MetaSanity.py` script. If the `download-data.py` script was used, set the `DOWNLOAD_DIRECTORY` variable to be the location of the download. Otherwise, edit each path variable individually. If a particular program will not be used, provide any valid path on the host system.
-    - Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow provided instructions on configuring binaries.
-- Ensure that all dependencies for your version are installed.
-
 ## Evaluate genome set with **PhyloSanity**
 
 2. Create a directory that will store all output of the pipeline, for example `mkdir Project_Sanity && cd Project_Sanity`. **MetaSanity** uses a configuration (config) file to set the parameters used by each program in the workflow. This provides an easy way to document and track parameters used. Use descriptive names for easy recovery of the workflow.
 3. Copy the default config file from `Config/` for your installation to the project directory and rename using `cp /path/to/Config/PhyloSanity.ini /path/to/project_dir/Example_eval.ini`
 4. Editing the config file can be used to add or remove parameters for each step. The default values correspond to values used in testing.
     1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file. Much more information is available in `PhyloSanity.md`.
+    2. If you are using the `--prokka` flag, indicating to use PROKKA gene calls in downstream analyses, ensure that the PROKKA config section is valid.
     2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
     3. **Source code installation** - ensure that all PATH, DATA, and DATA\_DICT variables are valid, and adjust flags and filters as needed.
 5. Run **PhyloSanity** using the command:
@@ -69,7 +63,9 @@ AND is_contaminated == FALSE"`
 1. Two different summaries exist for the **FuncSanity** pipeline.
 2. The `functions` table contains summary results of the **FuncSanity** annotation pipeline (see `FuncSanity.md` for more info).
 3. A database table exists for each genome.
-4. To summarize each genome, we can use a bash command:
-	1. `for f in ExampleSet/classes/*; do dbdm -q annotated -c ExampleSet -f ${basename "$f" .json} -x ${basename "$f" .json}.tsv SUMMARIZE`
-5. A similar command can be used to output all proteins with annotations. Note that the table `functions` will output contigs instead of proteins, and that `virsorter` data will also be output by contig.
-	1. `for f in ExampleSet/classes/*; do dbdm -q annotated -c ExampleSet -f ${basename "$f" .json} -w ${basename "$f" .json} SUMMARIZE`
+4. Generate a list of tables using the `SUMMARIZE` command in `dbdm`:
+	1. `dbdm SUMMARIZE -c ExampleSet -v t > table_list.list`
+4. To summarize each genome, we can use a bash command. Note that `virsorter` data will be output by contig:
+	1. `while read t; do dbdm -q annotated -c ExampleSet -f $t -x $t.tsv SUMMARIZE; done < table_list.list`
+5. A similar command can be used to output all proteins with annotations. Note that the table `functions` will output contigs instead of proteins..
+	1. `while read t; do dbdm -q annotated -c ExampleSet -f $t -w $t SUMMARIZE; done < table_list.list`

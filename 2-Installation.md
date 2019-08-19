@@ -44,7 +44,7 @@ optional arguments:
 In the `MetaSanity.py` script, change the value of the variable `DOWNLOAD_DIRECTORY` to be the location of the database download. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity/databases"`.
 
 ### Recommended programs
-Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow the instructions below to configure these programs' binaries.
+Provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow the instructions below to configure these programs' binaries. Note that these programs may require users to accept additional licenses.
 If a particular program will not be used, leave the default value, or provide any valid path on the host system.
 
 - [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp) may optionally be installed.
@@ -55,7 +55,7 @@ If a particular program will not be used, leave the default value, or provide an
     - Change the `$HMMSEARH_BINARY` variable to equal `/usr/bin/hmmsearch`.
     - Change the `$PERL` variable to equal `/usr/bin/hmmsearch`.
     - Replace lines 94 and 95 (assigning `$TEMP_WORKING_DIR`) with `$TEMP_WORKING_DIR = "/home/appuser/rnammer_tmp/";`
-- [InterProscan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
+- [InterProScan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
     - Ensure that the java path variable in `interproscan.sh` reads as `/usr/bin/java`.
 
 ### Optional installation

@@ -29,7 +29,7 @@ The `install.py` script may now be deleted.
 Change directory into the MetaSanity download location. For example, `cd MetaSanity`.
 
 The script `download-data.py` in the program package is available to easily download all needed database files.
-For example, `./download-data.py`.
+For example, `./download-data.py`. This will download and extract ~46GB of database files.
 
 <pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
 

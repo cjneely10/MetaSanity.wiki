@@ -55,7 +55,9 @@ Users may elect only to download a subset of these databases. For example, `./do
 
 ### Linking install to downloads
 
-Finally, in the `MetaSanity.py` script, change the value of the variable `DOWNLOAD_DIRECTORY` to be the location of the database download. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity/databases"`.
+Finally, in the `MetaSanity.py` script, change the value of the variable `DOWNLOAD_DIRECTORY` to be the location of the database download. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity/databases"`. This portion of your script should resemble the following screenshot.
+
+![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-1.png =250x)
 
 ### Recommended programs
 **MetaSanity** can integrate additional software into its pipeline. However, users will need to adjust certain variables in these programs' installations. As such, we recommend that users download clean versions of these softwares and store them in their **MetaSanity** program installation directory.
@@ -69,7 +71,7 @@ If a particular program will not be used, leave the default value, or provide an
     - Replace the line that starts with `$ENV{SIGNALP}` with `$ENV{SIGNALP} = '/home/appuser/signalp';`.
     - Your script should resemble the following screenshot
 
-    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/signalp-installation-docker.png)
+    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/signalp-installation-docker.png =250x)
 - [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
     - Accept the user-agreement and download, following the website's installation instructions.
     - Open the script using `nano /path/to/rnammer-1.2.src/rnammer`.
@@ -77,17 +79,25 @@ If a particular program will not be used, leave the default value, or provide an
     - Replace the lines that start with `$HMMSEARCH_BINARY` with `my $INSTALL_PATH = "/home/appuser/rnammer";`.
     - This section of your script should resemble the following screenshot
 
-    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/rnammer-1.png)
+    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/rnammer-1.png =250x)
     - Replace lines 94 and 95 (assigning `$TEMP_WORKING_DIR`) with the single line `$TEMP_WORKING_DIR = "/home/appuser/rnammer_tmp/";`.
     - This section of your script should resemble the following screenshot
 
-    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/rnammer-2.png)
+    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/rnammer-2.png =250x)
 - [InterProScan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
     - Open the script using `nano /path/to/interproscan-5.32-71.0/interproscan.sh`.
     - Replace the line that starts with `JAVA` with `JAVA="/usr/bin/java"`.
     - Your script should resemble the following screenshot
 
-    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/interproscan-1.png)
+    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/interproscan-1.png =250x)
+
+### Linking install to downloads
+
+In the `MetaSanity.py` script, change the values of the variables `INTERPROSCAN_FOLDER`, `SIGNALP_FOLDER`, and `RNAMMER_FOLDER` to be the location of each of the above programs. 
+
+For example, navigate to the directory containing the `signalp-4.1` installation and run `pwd`. Copy this path and replace the SIGNALP_FOLDER location with this value. This portion of your script should resemble the following screenshot.
+
+![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-2.png =250x)
 
 ### Optional installation
 Add an alias to the user's `.bashrc` file to easily call the program. Also, add an alias for accessing **BioMetaDB**, the SQL interface behind **MetaSanity**.

@@ -13,6 +13,8 @@ This script requires `python3` and the `argparse` package. `wget`, `git`, `docke
 
 Create the environment and give it an appropriate name. For example, to create an environment named "metasanity", run `python3 venv metasanity`. Conda environments may be used in a similar manner.
 
+Once created, initiate the python virtual environment using `source /path/to/metasanity/bin/activate`.
+
 ### Install script
 
 Run the install script to download **MetaSanity**. For example, `./install.py`.

@@ -57,7 +57,7 @@ Users may elect only to download a subset of these databases. For example, `./do
 
 Finally, in the `MetaSanity.py` script, change the value of the variable `DOWNLOAD_DIRECTORY` to be the location of the database download. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity/databases"`. This portion of your script should resemble the following screenshot.
 
-![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-1.png | width=250)
+![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-1.png){:width="250px"}
 
 ### Recommended programs
 **MetaSanity** can integrate additional software into its pipeline. However, users will need to adjust certain variables in these programs' installations. As such, we recommend that users download clean versions of these softwares and store them in their **MetaSanity** program installation directory.

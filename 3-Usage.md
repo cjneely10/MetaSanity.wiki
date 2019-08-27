@@ -21,6 +21,7 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 
 ## Evaluate genome set with **PhyloSanity**
 
+1. Optional - create a screen to run the pipeline using `screen -S PhyloSanity`.
 2. Create a directory that will store all output of the pipeline, for example `mkdir Project_Sanity && cd Project_Sanity`. **MetaSanity** uses a configuration (config) file to set the parameters used by each program in the workflow. This provides an easy way to document and track parameters used. Use descriptive names for easy recovery of the workflow.
 3. Copy the default config file from `Config/` for your installation to the project directory and rename using `cp /path/to/Config/PhyloSanity.ini /path/to/project_dir/Example_eval.ini`
 4. Editing the config file can be used to add or remove parameters for each step. The default values correspond to values used in testing.

@@ -75,8 +75,8 @@ If a particular program will not be used, leave the default value, or provide an
 - [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
     - Accept the user-agreement and download, following the website's installation instructions.
     - Open the script using `nano /path/to/rnammer-1.2.src/rnammer`.
-    - Replace the line that starts with `my $INSTALL_PATH` with `$HMMSEARCH_BINARY = "/usr/bin/hmmsearch";`.
-    - Replace the lines that start with `$HMMSEARCH_BINARY` with `my $INSTALL_PATH = "/home/appuser/rnammer";`.
+    - Replace the line that start with `my $INSTALL_PATH` with `my $INSTALL_PATH = "/home/appuser/rnammer";`.
+    - Replace the lines that starts with `$HMMSEARCH_BINARY` with `$HMMSEARCH_BINARY = "/usr/bin/hmmsearch";`.
     - This section of your script should resemble the following screenshot
 
     ![](https://github.com/cjneely10/MetaSanity/raw/master/images/rnammer-1.png)

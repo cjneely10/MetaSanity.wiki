@@ -20,7 +20,7 @@ Prodigal is used (by default in anonymous mode) to search for ORFs within the us
 
 ### PROKKA v1.13.3
 
-PROKKA provides whole genome annotation of the microbial genomes. Users may incorporate PROKKA annotations into their `prodigal` gene calls, or may choose to use PROKKA gene calls in all downstream analyses. RNAMMER 1.2 can be optionally integrated to detect rRNA sequecnes. Please see our note about RNAmmer and installation of this program.
+PROKKA provides whole genome annotation of the microbial genomes. Users may incorporate PROKKA annotations into their `prodigal` gene calls, or may choose to use PROKKA gene calls in all downstream analyses. RNAMMER 1.2 can be optionally integrated to detect rRNA sequecnes. Please see our note about RNAmmer and installation of this program. SignalP4.1 may also be installed as part of the PROKKA annotation pipeline.
 `diamond` is used to identify coordinates on the original contigs that belong to these PROKKA proteins for matches with an evalue &le; 1e-10 and a pident &ge; 98.5%.
 Prodigal protein matches to PROKKA matches that overlap the original contig ranges are given a PROKKA annotation. Each annotation is stored according to its index in the protein sequence.
 

@@ -1,4 +1,4 @@
-This wiki page will provide an example use of **MetaSanity** to annotate a set of metagenome assembled genomes (MAGs). A more detailed description of how the genomes are processed can be found in [this blog post](https://cjneely10.github.io/posts/2019/08/MetaSanity-demo/).
+This wiki page will provide an example use of **MetaSanity** to annotate a set of metagenome assembled genomes (MAGs). A more detailed description of how the genomes are processed can be found [here](https://cjneely10.github.io/posts/2019/08/MetaSanity-demo-part-1/) and [here](https://cjneely10.github.io/posts/2019/09/MetaSanity-demo-part-2/).
 
 The parameter set-up is identical for the Docker and source code installations. This wiki is apropos for either version.
 

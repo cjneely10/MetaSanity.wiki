@@ -27,7 +27,6 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 4. Create a directory in your project folder to containing the genomes you wish to analyze, for example `mkdir genomes && cp /path/to/data/* genomes/`
 4. Editing the config file can be used to add or remove parameters for each step. The default values correspond to values used in testing.
     1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file. Much more information is available in `PhyloSanity.md`.
-    2. If you are using the `--prokka` flag, indicating to use PROKKA gene calls in downstream analyses, ensure that the PROKKA config section is valid.
     2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
     3. **Source code installation** - ensure that all PATH, DATA, and DATA\_DICT variables are valid, and adjust flags and filters as needed.
 5. Run **PhyloSanity** using the command:
@@ -53,8 +52,9 @@ AND is_contaminated == FALSE"`
 2. If your dataset contains genomes for archaea or gram positive bacteria, generate a `type_file` that includes these genomes. See `FuncSanity.md` for more information. **PhyloSanity** can be used to split HQNR genomes into multiple subsets of genomes for different config workflows.
 3. Editing the config file can be used to add or remove parameters for each step. The default values correspond to values used in testing.
 	1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file.
-    2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
-    3. **Source code installation** - ensure that all PATH, DATA, and DATA\_DICT variables are valid, and adjust flags and filters as needed.
+	2. If you are using the `--prokka` flag, indicating to use PROKKA gene calls in downstream analyses, ensure that the PROKKA config section is valid.
+    3. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
+    4. **Source code installation** - ensure that all PATH, DATA, and DATA\_DICT variables are valid, and adjust flags and filters as needed.
 3. Run the annotation suite using the command - include `-t type_file.list` if needed:
 	1. `MetaSanity -c Example_annot.ini -d HQNR/ -o Example -b ExampleSet FuncSanity 2>annot.log`
 	2. This will run the `FuncSanity` pipeline on the HQNR genome set and update the output directory `Example`. It will also update the **BioMetaDB** project `ExampleSet`. Log statements will be saved to `annot.log`.

@@ -53,6 +53,11 @@ optional arguments:
 
 Users may elect only to download a subset of these databases. For example, `./download-data.py -d kofamscan,peptidase,virsorter` will only download databases that are used in the `FuncSanity` pipeline. Similarly, `./download-data.py -d gtdbtk,checkm` will only download databases that are used in the `PhyloSanity` pipeline.
 
+
+### Required python packages
+
+`MetaSanity.py`, the calling script for **MetaSanity**, requires the python package `pandas` to be installed. For example, `pip3 install pandas`.
+
 ### Linking install to downloads
 
 Finally, in the `MetaSanity.py` script, change the value of the variable `DOWNLOAD_DIRECTORY` to be the location of the database download. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity/databases"`. This portion of your script should resemble the following screenshot.

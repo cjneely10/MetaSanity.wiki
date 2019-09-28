@@ -2,13 +2,9 @@ This wiki page will provide an example use of **MetaSanity** to annotate a set o
 
 The parameter set-up is identical for the Docker and source code installations. This wiki is apropos for either version.
 
-The following genome files are available for this example:
-
-(Example files)
+This test dataset is available for download [here](https://drive.google.com/open?id=1561UHa9QC0odw3JgD4H4f6Eq6NLFZlOK).
 
 You may also use the example files that are available as part of the **dbdm** project.
-
-**Note**: All fasta files are gzipped - please run `gunzip -d FILENAME` on files prior to first use.
 
 Prior to running this example, ensure that your version of **MetaSanity** was installed successfully.
 

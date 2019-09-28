@@ -2,7 +2,7 @@ This wiki page will provide an example use of **MetaSanity** to annotate a set o
 
 The parameter set-up is identical for the Docker and source code installations. This wiki is apropos for either version.
 
-This test dataset is available for download [here](https://drive.google.com/open?id=1561UHa9QC0odw3JgD4H4f6Eq6NLFZlOK).
+This test dataset is available for download <a href="https://drive.google.com/open?id=1561UHa9QC0odw3JgD4H4f6Eq6NLFZlOK" target="_blank">here</a>.
 
 You may also use the example files that are available as part of the **dbdm** project.
 

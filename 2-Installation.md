@@ -84,12 +84,8 @@ If a particular program will not be used, leave the default value, or provide an
     - This section of your script should resemble the following screenshot
 
     ![](https://github.com/cjneely10/MetaSanity/raw/master/images/rnammer-2.png)
-- [InterProScan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
-    - Open the script using `nano /path/to/interproscan-5.32-71.0/interproscan.sh`.
-    - Replace the line that starts with `JAVA` with `JAVA="/usr/bin/java"`.
-    - Your script should resemble the following screenshot
-
-    ![](https://github.com/cjneely10/MetaSanity/raw/master/images/interproscan-1.png)
+- [InterProScan-5.36-75.0](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload) may optionally be installed.
+    - The precalculated match lookup is not supported. Change the line 239 in `interproscan.properties` to be `precalculated.match.lookup.service.url=`.
 
 ### Linking install to downloads
 

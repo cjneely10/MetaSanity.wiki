@@ -6,7 +6,7 @@ A: Parsing fasta files becomes incredibly slow when the individual fasta records
 
 ### Q: Why do the names of my fasta sequences get changed?
 
-A: Certain annotation software suites require fasta ids that are &le; 20 characters long. If this is an issue, users are advised to adjust fasta record ids prior to running **MetaSanity**. Note that descriptions are also omitted by default. The next update will allow for ids of any length and will integrate annotations into output fasta records.
+A: Certain annotation software suites require fasta ids that are &le; 20 characters long. If this is an issue, users are advised to adjust fasta record ids prior to running **MetaSanity**. Note that descriptions are also omitted by default. The next update will allow for ids of any length and will integrate initial descriptions into output fasta records.
 
 ### Q: I created a config file and tried to run `FuncSanity`, but not all of the pipe sections in my config file ran properly. What happened?
 

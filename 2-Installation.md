@@ -65,14 +65,14 @@ Finally, in the `MetaSanity.py` script, change the value of the variable `DOWNLO
 In the `MetaSanity.py` script, provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow the instructions below to configure these programs' binaries. Note that these programs may require users to accept additional licenses.
 If a particular program will not be used, leave the default value, or provide any valid path on the host system.
 
-- [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp) may optionally be installed.
+- [SignalP4.1](http://www.cbs.dtu.dk/cgi-bin/sw_request?signalp+4.1) may optionally be installed.
     - Accept the user-agreement and download, following the website's installation instructions.
     - Open the script using `nano /path/to/signalp-4.1/signalp`.
     - Replace the line that starts with `$ENV{SIGNALP}` with `$ENV{SIGNALP} = '/home/appuser/signalp';`.
     - Your script should resemble the following screenshot
 
     ![](https://github.com/cjneely10/MetaSanity/raw/master/images/signalp-installation-docker.png)
-- [RNAmmer](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
+- [RNAmmer1.2](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?rnammer) may optionally be installed
     - Accept the user-agreement and download, following the website's installation instructions.
     - Open the script using `nano /path/to/rnammer-1.2.src/rnammer`.
     - Replace the line that start with `my $INSTALL_PATH` with `my $INSTALL_PATH = "/home/appuser/rnammer";`.

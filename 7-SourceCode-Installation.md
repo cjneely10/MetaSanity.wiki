@@ -21,7 +21,7 @@ Below are simplified instructions for downloading, extracting, and preparing all
     - `gunzip ko_list.gz`
 - Peptidase
     - A single directory must contain the following database files:
-        - dbCAN hmm profiles, available [here](http://csbl.bmb.uga.edu/dbCAN/download.php)
+        - dbCAN hmm profiles, available [here](http://csbl.bmb.uga.edu/dbCAN2/download.php)
         - MEROPS hmm profiles, available [here](https://www.dropbox.com/s/8pskp3hlkdnt6zm/MEROPS.pfam.hmm?dl=0)
         - [`merops-as-pfams.txt`](https://github.com/cjneely10/MetaSanity/blob/master/Sample/Data/merops-as-pfams.txt)
 - [VirSorter](https://github.com/simroux/VirSorter)

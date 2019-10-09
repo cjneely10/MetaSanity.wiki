@@ -97,4 +97,5 @@ Install **MetaSanity** by cloning and building the project repository
 
 - Clone or download this repository
 - `cd /path/to/MetaSanity`
+- `git checkout v0.0.3`
 - `python3 setup.py build_ext --inplace`

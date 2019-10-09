@@ -68,8 +68,6 @@ Below are simplified instructions for downloading, extracting, and preparing all
         - [BioData/KEGGDecoder](https://github.com/bjtully/BioData)
             - `python3 -m pip install KEGGDecoder`
             - Also, clone or download the `BioData` repository.
-        - [InterProscan](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload)
-            - Download and extract the InterProScan program and PANTHER models, following the directory scheme that is provided on the `interproscan` program website.
         - [PROKKA](https://github.com/tseemann/prokka)
             - `sudo apt-get install libdatetime-perl libxml-simple-perl libdigest-md5-perl git default-jre bioperl`
             - `sudo cpan Bio::Perl`
@@ -86,12 +84,10 @@ Below are simplified instructions for downloading, extracting, and preparing all
             - `sudo docker pull brinkmanlab/psortb_commandline:1.0.2`
             - Download the run script and change its file permissions
             - `wget https://raw.githubusercontent.com/brinkmanlab/psortb_commandline_docker/master/psortb && chmod +x psortb`
-        - [signalp](http://www.cbs.dtu.dk/cgi-bin/nph-sw_request?signalp)
-            - Install if using Peptidase pipeline. Accept the user-agreement and download, following the website's installation instructions
         - hmmer
             - `sudo apt-get install hmmer`
-        - Required Data:
-            - dbCAN hmm profiles, available [here](http://csbl.bmb.uga.edu/dbCAN/download.php)
+        - Required Data (automatically downloaded in the `download-data.py` script):
+            - dbCAN2 hmm profiles, available [here](http://bcb.unl.edu/dbCAN2/download/dbCAN-HMMdb-V8.txt)
             - MEROPS hmm profiles, available [here](https://www.dropbox.com/s/8pskp3hlkdnt6zm/MEROPS.pfam.hmm?dl=0)
             - [`merops-as-pfams.txt`](https://github.com/cjneely10/MetaSanity/blob/master/Sample/Data/merops-as-pfams.txt)
 

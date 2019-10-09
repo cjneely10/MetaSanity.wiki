@@ -16,7 +16,7 @@ Once created, initiate the python virtual environment using `source /path/to/met
 ### Install script
 
 Run the install script to download **MetaSanity**. For example, `python3 install.py`.
-Users are strongly advised to use the docker version of this software. However, users may clone the **MetaSanity** github repo, and subsequently run their installation using `python3 install.py -t SourceCode -s biometadb,scripts`
+Users are strongly advised to use the docker version of this software. However, source code users may clone the **MetaSanity** github repo, and subsequently run their installation using `python3 install.py -t SourceCode -s biometadb,scripts`
 
 <pre><code>usage: install.py [-h] [-o OUTDIR] [-s SECTIONS] [-t DOWNLOAD_TYPE]
 

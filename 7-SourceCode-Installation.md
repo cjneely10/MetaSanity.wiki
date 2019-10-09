@@ -1,6 +1,6 @@
 **MetaSanity** is available for download as a source code version. The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed.
 
-This wiki will address most of the steps for installing the source code version of MetaSanity.
+This wiki will address most of the steps for installing the source code version of MetaSanity. These steps must be completed in addition to the steps provided in the [installation wiki](https://github.com/cjneely10/MetaSanity/wiki/2-Installation).
 
 ### Data dependencies
 Below are simplified instructions for downloading, extracting, and preparing all required databases. See each program's main website for additional instructions. When configuring `MetaSanity.py`, edit each path variable individually with the location of each database on the file system.

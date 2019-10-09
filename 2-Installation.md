@@ -1,15 +1,13 @@
 **MetaSanity** is available as a docker image and as source code. The docker image requires that several necessary database files are downloaded on the user's system and that the files are accessible by the user.
 A script is available to automate this database download process.
 
-This wiki will address the installation of the Docker version of **MetaSanity**.
-
 ## Installation
 Download the install script from this repository.
 
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py`
 
 ### Python virtual environment
-This script requires `python3` and the `argparse` package. `wget`, `git`, and `pip` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
+This script requires `python3` with the `argparse` and `wheel` packages installed. `wget`, `git`, and `pip` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
 
 Create the environment and give it an appropriate name. For example, to create an environment named "metasanity", run `python3 venv metasanity`. Conda environments may be used in a similar manner.
 

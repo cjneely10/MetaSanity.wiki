@@ -102,5 +102,3 @@ Install **MetaSanity** by cloning and building the project repository
 - Clone or download this repository
 - `cd /path/to/MetaSanity`
 - `python3 setup.py build_ext --inplace`
-- `export PYTHONPATH=/path/to/MetaSanity:$PYTHONPATH`
-- `alias MetaSanity="/path/to/MetaSanity/pipedm.py"`

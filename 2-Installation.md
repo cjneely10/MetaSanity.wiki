@@ -7,7 +7,7 @@ Download the install script from this repository.
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py`
 
 ### Python virtual environment
-This script requires `python3` with the `argparse` and `wheel` packages installed. `wget`, `git`, and `pip` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
+This script requires `python3` with the `argparse` and `wheel` packages installed. `wget`, `git`, and `pip3` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
 
 Create the environment and give it an appropriate name. For example, to create an environment named "metasanity", run `python3 venv metasanity`. Conda environments may be used in a similar manner.
 

@@ -93,9 +93,4 @@ Below are simplified instructions for downloading, extracting, and preparing all
 
 ### Program installation
 
-Install **MetaSanity** by cloning and building the project repository
-
-- Clone or download this repository
-- `cd /path/to/MetaSanity`
-- `git checkout v0.0.3`
-- `python3 setup.py build_ext --inplace`
+**MetaSanity** uses config files to run its analysis. Within the config file for your run, change the values of the `PATH` variables to reflect your system's installation. Otherwise, using the SourceCode is identical to using the Docker installation. See the [usage wiki](https://github.com/cjneely10/MetaSanity/wiki/3-Usage) for more information.

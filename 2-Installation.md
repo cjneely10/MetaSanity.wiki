@@ -1,6 +1,3 @@
-**MetaSanity** is available as a docker image and as source code. The docker image requires that several necessary database files are downloaded on the user's system and that the files are accessible by the user.
-A script is available to automate this database download process.
-
 ## Installation
 Download the install script from this repository.
 

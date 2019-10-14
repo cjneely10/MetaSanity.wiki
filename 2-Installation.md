@@ -109,4 +109,8 @@ Add an alias to the user's `.bashrc` file to easily call the program. Also, add 
 
 `alias dbdm="python3 /path/to/MetaSanity/BioMetaDB/dbdm.py"`
 
+Users who wish to use an Accessory script, or who wish to use **BioMetaDB** in their own code, should also add the following:
+
+`export PYTHONPATH=/path/to/MetaSanity/BioMetaDB:$PYTHONPATH`
+
 Restart the bash session to initialize this change.

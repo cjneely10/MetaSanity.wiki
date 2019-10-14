@@ -50,7 +50,7 @@ optional arguments:
   -h, --help            show this help message and exit
   -d DATA, --data DATA  Comma-separated list (no spaces) of databases to download, default all</code></pre>
 
-Users may elect only to download a subset of these databases. For example, `./download-data.py -d kofamscan,peptidase,virsorter` will only download databases that are used in the `FuncSanity` pipeline. Similarly, `./download-data.py -d gtdbtk,checkm` will only download databases that are used in the `PhyloSanity` pipeline. Database availability is subject to the discretion of each program's hosting institution.
+Users may elect only to download a subset of these databases. For example, `python3 download-data.py -d kofamscan,peptidase,virsorter` will only download databases that are used in the `FuncSanity` pipeline. Similarly, `python3 download-data.py -d gtdbtk,checkm` will only download databases that are used in the `PhyloSanity` pipeline. Database availability is subject to the discretion of each program's hosting institution.
 
 ### Linking install to downloads
 

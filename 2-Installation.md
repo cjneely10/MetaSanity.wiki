@@ -41,16 +41,14 @@ Change directory into the MetaSanity download location. For example, `cd MetaSan
 The script `download-data.py` in the program package is available to easily download all needed database files into the **MetaSanity** installation.
 Run the script to download all required databases. For example, `python3 download-data.py`. This will download and extract ~46GB of database files into the **MetaSanity** directory.
 
-<pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
+<pre><code>usage: download-data.py [-h] [-d DATA]
 
 Download required MetaSanity data
 Select from: gtdbtk,checkm,kofamscan,peptidase,virsorter
 
 optional arguments:
   -h, --help            show this help message and exit
-  -d DATA, --data DATA  Comma-separated list (no spaces) of databases to download, default all
-  -o OUTDIR, --outdir OUTDIR
-                        Directory for storing database files, default databases</code></pre>
+  -d DATA, --data DATA  Comma-separated list (no spaces) of databases to download, default all</code></pre>
 
 Users may elect only to download a subset of these databases. For example, `./download-data.py -d kofamscan,peptidase,virsorter` will only download databases that are used in the `FuncSanity` pipeline. Similarly, `./download-data.py -d gtdbtk,checkm` will only download databases that are used in the `PhyloSanity` pipeline. Database availability is subject to the discretion of each program's hosting institution.
 

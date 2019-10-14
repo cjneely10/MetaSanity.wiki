@@ -13,7 +13,8 @@ Once created, initiate the python virtual environment using `source /path/to/met
 ### Install script
 
 Run the install script to download **MetaSanity**. For example, `python3 install.py`.
-Users are strongly advised to use the docker version of this software. However, source code users may install MetaSanity using `python3 install.py -s sourcecode_installation`
+
+Users are strongly advised to use the default version of this software (Docker image). However, users who wish to use the source code may install MetaSanity using `python3 install.py -s sourcecode_installation`. The source code installation requires that individual program dependencies  are individually installed on the host computer. See the [source code installation wiki](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) for more info.
 
 <pre><code>usage: install.py [-h] [-s SECTIONS] [-t DOWNLOAD_TYPE] [-v VERSION]
 
@@ -56,11 +57,7 @@ Users may elect only to download a subset of these databases. For example, `./do
 ### Linking install to downloads
 
 The `install.py` script determines the installation directory and sets its value in `MetaSanity.py`.
-Condirm that the variable `DOWNLOAD_DIRECTORY` is the location of the program installation. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity"`. This portion of your script should resemble the following screenshot.
-
-![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-1.png)
-
-Users that elect to use the SourceCode should also provide a valid location of their [built](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) installation by changing the value of the variable `PIPEDM_PATH` to be the installation location, e.g. `PIPEDM_PATH = "/path/to/MetaSanity/pipedm.py"`.
+Confirm that the variable `DOWNLOAD_DIRECTORY` is the location of the program installation. For example, `DOWNLOAD_DIRECTORY = "/correct/path/to/MetaSanity"`.
 
 Finally, users who have database files stored in separate directories should update these values as needed in the `MetaSanity.py` script.
 
@@ -98,9 +95,7 @@ If a particular program will not be used, leave the default value, or provide an
 
 In the `MetaSanity.py` script, change the values of the variables `INTERPROSCAN_FOLDER`, `SIGNALP_FOLDER`, and `RNAMMER_FOLDER` to be the location of each of the above programs. 
 
-For example, navigate to the directory containing the `signalp-4.1` installation and run `pwd`. Copy this path and replace the SIGNALP_FOLDER location with this value. This portion of your script should resemble the following screenshot.
-
-![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-2.png)
+For example, navigate to the directory containing the `signalp-4.1` installation and run `pwd`. Copy this path and replace the SIGNALP_FOLDER location with this value.
 
 ### Optional installation
 Add an alias to the user's `.bashrc` file to easily call the program. Also, add an alias for accessing **BioMetaDB**, the SQL interface behind **MetaSanity**.

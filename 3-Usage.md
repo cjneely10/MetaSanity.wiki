@@ -67,3 +67,10 @@ AND is_contaminated == FALSE"`
 	1. `while read t; do dbdm -q annotated -c ExampleSet -f $t -x $t.tsv SUMMARIZE; done < table_list.list`
 5. A similar command can be used to output all proteins with annotations. Note that the table `functions` will output contigs instead of proteins..
 	1. `while read t; do dbdm -q annotated -c ExampleSet -f $t -w $t SUMMARIZE; done < table_list.list`
+
+## Incorporate additional analyses - Bowers et al.
+
+1. The **MetaSanity** installation directory contains a folder of associated scripts. This analysis is in `bowers_et_al_2017.py`.
+2. Add high/medium/low/incomplete quality scores to genomes that have completed **PhyloSanity** and **FuncSanity**.
+3. Run the script using the command:
+	1. `python3 /path/to/MetaSanity/Accessories/bowers_et_al_2017.py ExampleSet`

@@ -20,8 +20,8 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 1. Optional - create a screen to run the pipeline using `screen -S PhyloSanity`.
 2. Create a directory that will store all output of the pipeline, for example `mkdir Project_Sanity && cd Project_Sanity`. **MetaSanity** uses a configuration (config) file to set the parameters used by each program in the workflow. This provides an easy way to document and track parameters used. Use descriptive names for easy recovery of the workflow.
 3. Copy the default config file from `Config/` for your installation to the project directory and rename using `cp /path/to/Config/PhyloSanity.ini /path/to/project_dir/Example_eval.ini`
-4. Create a directory in your project folder to containing the genomes you wish to analyze, for example `mkdir genomes && cp /path/to/data/* genomes/`
-4. Editing the config file can be used to add or remove parameters for each step. The default values correspond to values used in testing.
+4. Create a directory in your project folder to containing the genomes you wish to analyze, for example `mkdir genomes && cp /path/to/data/* genomes/`. Ensure that this directory consists only of FASTA files.
+4. Edit the config file to add or remove parameters for each step. The default values correspond to values used in testing.
     1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file. Much more information is available in `PhyloSanity.md`.
     2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.
     3. **Source code installation** - ensure that all PATH, DATA, and DATA\_DICT variables are valid, and adjust flags and filters as needed.
@@ -38,8 +38,7 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 	2. This will display a summary of the database to the screen.
 2. Run the following query to display only high-quality genomes. Use the `-w` flag to output the matching high quality genomes:
 	1. `dbdm -c ExampleSet -t evaluation -q hqnr -w HQNR SUMMARIZE`
-        1. `hqnr` is a **stored query** that expands to `"is_non_redundant == True AND is_complete == TRUE
-AND is_contaminated == FALSE"`
+        1. `hqnr` is a **stored query** that expands to `"is_non_redundant AND is_complete AND is_contaminated"`
 	2. Any genomes that are non-redundant and of sufficient user-set quality will be stored in `HQNR/`.
 
 ## Annotate the HQNR genomes with **FuncSanity**

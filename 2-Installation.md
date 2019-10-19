@@ -1,7 +1,7 @@
 ## Installation
 Install **MetaSanity v1.1** by using its install Python3 script. Download the script from this repository.
 
-`wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py`
+`wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py`
 
 ### Python virtual environment
 This script requires `python3` with the `argparse` and `wheel` packages installed. `wget`, `git`, `sed`, and `pip3` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.

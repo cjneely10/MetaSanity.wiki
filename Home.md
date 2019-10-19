@@ -6,8 +6,8 @@ Current Version
 ======
 **MetaSanity v1.1** is currently supported. 
 
-Prior Version
+Prior Versions
 ======
-**MetaSanity v1**  is deprecated.
+**MetaSanity v1**
 
 **MetaSanity v1** users are recommended to update their installation by downloading a new `install.py` script and running `python3 install.py` outside of their **MetaSanity** installation directory. See the the [installation wiki](https://github.com/cjneely10/MetaSanity/wiki/2-Installation) for more info.

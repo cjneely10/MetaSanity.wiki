@@ -1,13 +1,10 @@
-**MetaSanity** is available as a docker image and as source code. The docker image requires that several necessary database files are downloaded on the user's system and that the files are accessible by the user.
-A script is available to automate this database download process.
-
 ## Installation
-Download the install script from this repository.
+Install **MetaSanity v1.1** by using its install Python3 script. Download the script from this repository.
 
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py`
 
 ### Python virtual environment
-This script requires `python3` with the `argparse` and `wheel` packages installed. `wget`, `git`, and `pip3` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
+This script requires `python3` with the `argparse` and `wheel` packages installed. `wget`, `git`, `sed`, and `pip3` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
 
 Create the environment and give it an appropriate name. For example, to create an environment named "metasanity", run `python3 venv metasanity`. Conda environments may be used in a similar manner.
 
@@ -15,21 +12,24 @@ Once created, initiate the python virtual environment using `source /path/to/met
 
 ### Install script
 
-Run the install script to download **MetaSanity**. For example, `python3 install.py`.
-This script installs the docker version of this software by default. However, users who wish to use the source code may clone the **MetaSanity** github repo, and subsequently run their installation using `python3 install.py -t SourceCode -s biometadb,scripts`
+Run the install script to download **MetaSanity**. For example, `python3 install.py` will download the default installation (Docker image - `docker` must be in the user's PATH to run this installation).
 
-<pre><code>usage: install.py [-h] [-o OUTDIR] [-s SECTIONS] [-t DOWNLOAD_TYPE]
+Users are strongly advised to use the default version of this software. However, users who wish to use the source code may install MetaSanity using `python3 install.py -s sourcecode_installation`. The source code installation requires that individual program dependencies are individually installed on the host computer. See the [source code installation wiki](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) for more info.
+
+<pre><code>usage: install.py [-h] [-s SECTIONS] [-t DOWNLOAD_TYPE] [-v VERSION]
 
 Download MetaSanity package
 
 optional arguments:
   -h, --help            show this help message and exit
-  -o OUTDIR, --outdir OUTDIR
-                        Location to which to download MetaSanity package, default MetaSanity
   -s SECTIONS, --sections SECTIONS
-                        Comma-separated list to download. Select from: docker,biometadb,scripts,all
+                        Comma-separated list to download.
+                        Select from: docker_installation,sourcecode_installation,docker_image,sourcecode,biometadb,scripts
+                        (def docker_installation)
   -t DOWNLOAD_TYPE, --download_type DOWNLOAD_TYPE
-                        Download type. Select from: Docker,SourceCode</code></pre>
+                        Download type for scripts. Select from: Docker,SourceCode (def Docker)
+  -v VERSION, --version VERSION
+                        Version to download. (def v1.1)</code></pre>
 
 The `install.py` script may now be deleted.
 Change directory into the MetaSanity download location. For example, `cd MetaSanity`.
@@ -41,31 +41,29 @@ Change directory into the MetaSanity download location. For example, `cd MetaSan
 The script `download-data.py` in the program package is available to easily download all needed database files into the **MetaSanity** installation.
 Run the script to download all required databases. For example, `python3 download-data.py`. This will download and extract ~46GB of database files into the **MetaSanity** directory.
 
-<pre><code>usage: download-data.py [-h] [-d DATA] [-o OUTDIR]
+<pre><code>usage: download-data.py [-h] [-d DATA]
 
 Download required MetaSanity data
 Select from: gtdbtk,checkm,kofamscan,peptidase,virsorter
 
 optional arguments:
   -h, --help            show this help message and exit
-  -d DATA, --data DATA  Comma-separated list (no spaces) of databases to download, default all
-  -o OUTDIR, --outdir OUTDIR
-                        Directory for storing database files, default databases</code></pre>
+  -d DATA, --data DATA  Comma-separated list (no spaces) of databases to download, default all</code></pre>
 
-Users may elect only to download a subset of these databases. For example, `./download-data.py -d kofamscan,peptidase,virsorter` will only download databases that are used in the `FuncSanity` pipeline. Similarly, `./download-data.py -d gtdbtk,checkm` will only download databases that are used in the `PhyloSanity` pipeline. Database availability is subject to the discretion of each program's hosting institution.
+Users may elect only to download a subset of these databases. For example, `python3 download-data.py -d kofamscan,peptidase,virsorter` will only download databases that are used in the `FuncSanity` pipeline. Similarly, `python3 download-data.py -d gtdbtk,checkm` will only download databases that are used in the `PhyloSanity` pipeline. Database availability is subject to the discretion of each program's hosting institution.
 
 ### Linking install to downloads
 
-Finally, in the `MetaSanity.py` script, change the value of the variable `DOWNLOAD_DIRECTORY` to be the location of the database download. For example, `DOWNLOAD_DIRECTORY = "/path/to/MetaSanity/databases"`. This portion of your script should resemble the following screenshot.
+The `install.py` script configures the **MetaSanity** installation based on download location and installation type. Variables in `MetaSanity.py` are updated to reflect these values.
 
-![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-1.png)
+Confirm that the variable `DOWNLOAD_DIRECTORY` in the `MetaSanity.py` script is the correct location of the program installation. For example, `DOWNLOAD_DIRECTORY = "/correct/path/to/MetaSanity"`.
 
-Users that elect to use the SourceCode should also provide a valid location of their [built](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) installation by changing the value of the variable `PIPEDM_PATH` to be the installation location, e.g. `PIPEDM_PATH = "/path/to/MetaSanity/pipedm.py"`.
+Users who have database files stored in directories not generated by the `download-data.py` script, or who have external **BioMetaDB** installations, should update these values as needed in `MetaSanity.py`.
 
 ### Recommended programs
 **MetaSanity** can integrate additional software into its pipeline. However, users will need to adjust certain variables in these programs' installations. As such, we recommend that users download clean versions of these softwares and store them in their **MetaSanity** program installation directory.
 
-In the `MetaSanity.py` script, provide locations of binaries for any optional programs, such as RNAmmer, Interproscan, etc. Follow the instructions below to configure these programs' binaries. Note that these programs may require users to accept additional licenses.
+In the `MetaSanity.py` script, provide locations of installation directories for any optional programs, such as RNAmmer, Interproscan, etc. Follow the instructions below to configure these programs' binaries. Note that these programs may require users to accept additional licenses.
 If a particular program will not be used, leave the default value, or provide any valid path on the host system.
 
 - [SignalP4.1](http://www.cbs.dtu.dk/cgi-bin/sw_request?signalp+4.1) may optionally be installed.
@@ -96,9 +94,7 @@ If a particular program will not be used, leave the default value, or provide an
 
 In the `MetaSanity.py` script, change the values of the variables `INTERPROSCAN_FOLDER`, `SIGNALP_FOLDER`, and `RNAMMER_FOLDER` to be the location of each of the above programs. 
 
-For example, navigate to the directory containing the `signalp-4.1` installation and run `pwd`. Copy this path and replace the SIGNALP_FOLDER location with this value. This portion of your script should resemble the following screenshot.
-
-![](https://github.com/cjneely10/MetaSanity/raw/master/images/metasanity-2.png)
+For example, navigate to the directory containing the `signalp-4.1` installation and run `pwd`. Copy this path and replace the SIGNALP_FOLDER location with this value.
 
 ### Optional installation
 Add an alias to the user's `.bashrc` file to easily call the program. Also, add an alias for accessing **BioMetaDB**, the SQL interface behind **MetaSanity**.
@@ -106,5 +102,9 @@ Add an alias to the user's `.bashrc` file to easily call the program. Also, add 
 `alias MetaSanity="python3 /path/to/MetaSanity/MetaSanity.py"`
 
 `alias dbdm="python3 /path/to/MetaSanity/BioMetaDB/dbdm.py"`
+
+Users who wish to use an Accessory script, or who wish to use **BioMetaDB** in their own code, should also add the following:
+
+`export PYTHONPATH=/path/to/MetaSanity/BioMetaDB:$PYTHONPATH`
 
 Restart the bash session to initialize this change.

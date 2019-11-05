@@ -1,5 +1,5 @@
 ## Installation
-Install **MetaSanity v1.1** by using its install Python3 script. Download the script from this repository.
+Install **MetaSanity** by using its install Python3 script. Download the script from this repository.
 
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py`
 

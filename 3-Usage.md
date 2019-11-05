@@ -2,7 +2,7 @@ This wiki page will provide an example use of **MetaSanity v1.1** to annotate a 
 
 The parameter set-up is identical for the Docker and source code installations. This wiki is apropos for either version.
 
-This test dataset is available for download <a href="https://drive.google.com/open?id=1561UHa9QC0odw3JgD4H4f6Eq6NLFZlOK" target="_blank">here</a>.
+This test dataset is packaged within the **MetaSanity** installation directory.
 
 You may also use the example files that are available as part of the **dbdm** project.
 
@@ -20,7 +20,7 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 1. Optional - create a screen to run the pipeline using `screen -S PhyloSanity`.
 2. Create a directory that will store all output of the pipeline, for example `mkdir Project_Sanity && cd Project_Sanity`. **MetaSanity** uses a configuration (config) file to set the parameters used by each program in the workflow. This provides an easy way to document and track parameters used. Use descriptive names for easy recovery of the workflow.
 3. Copy the default config file from `Config/` for your installation to the project directory and rename using `cp /path/to/Config/PhyloSanity.ini /path/to/project_dir/Example_eval.ini`
-4. Create a directory in your project folder to containing the genomes you wish to analyze, for example `mkdir genomes && cp /path/to/data/* genomes/`. Ensure that this directory consists only of FASTA files.
+4. Create a directory in your project folder to containing the genomes you wish to analyze, for example `mkdir genomes && cp /path/to/MetaSanity/Example-Genomes-Set/* genomes/`. Ensure that the `genomes` directory consists only of FASTA files.
 4. Edit the config file to add or remove parameters for each step. The default values correspond to values used in testing.
     1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file. Much more information is available in `PhyloSanity.md`.
     2. **Docker installation** - do not edit any of the PATH, DATA, or DATA\_DICT locations that are listed in the config file. Only change flags and filters as needed.

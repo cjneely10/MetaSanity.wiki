@@ -106,5 +106,6 @@ Add an alias to the user's `.bashrc` file to easily call the program. Also, add 
 Users who wish to use an Accessory script, or who wish to use **BioMetaDB** in their own code, should also add the following:
 
 `export PYTHONPATH=/path/to/MetaSanity/BioMetaDB:$PYTHONPATH`
+`export PYTHONPATH=/path/to/MetaSanity/Accessories:$PYTHONPATH`
 
 Restart the bash session to initialize this change.

@@ -1,6 +1,6 @@
 Run into some trouble? This wiki page describes some common issues that may occur when using **MetaSanity**.
 
-### Q: How do I update **MetaSanity v1** to **MetaSanity v1.1**?
+### Q: How do I update **MetaSanity**?
 Download the updated `install.py` script:
 
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py`
@@ -11,7 +11,7 @@ Move this script to the directory containing your MetaSanity installation.
     MetaSanity/
     install.py</code></pre>
 
-Note that upgrading your installation will erase the paths of any recommended programs that are provided in `MetaSanity.py`. This update will not erase any database files.
+MetaSanity v1.1.1 update will retain data directories that were provided in the prior installation. Check your new `MetaSanity.py` script to ensure that the locations match the former script, which has been renamed to `MetaSanity.py.prior`.
 
 Run the install script from the python environment in which you first installed **MetaSanity** by using `python3 install.py` for the Docker installation, or `python3 install.py -s sourcecode_installation` for the source code installation.
 

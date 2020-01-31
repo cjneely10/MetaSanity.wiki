@@ -43,8 +43,6 @@ Below are simplified instructions for downloading, extracting, and preparing all
     - pandas
     - `sudo pip3 install Cython argparse configparser luigi pandas`
 - External programs and their dependencies
-    - [BioMetaDB](https://github.com/cjneely10/BioMetaDB)
-        - Clone the program from Github and follow the directions on the README page to install **BioMetaDB**.
     - [**PhyloSanity**](https://github.com/cjneely10/MetaSanity/wiki/Usage)
         - [CheckM](https://github.com/Ecogenomics/CheckM)
             - `HMMER`, `prodigal`, and `pplacer` are required to be on the user's system path. Uses Python2.7 to run.

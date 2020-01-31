@@ -1,11 +1,10 @@
 **MetaSanity** has several planned releases in the upcoming future.
 
+Current Supported Version
+======
+**MetaSanity v1.2.0**
 
-Currently supported versions:
-v1.1.1
+**MetaSanity** users are recommended to update their installation by downloading a new `install.py` script and running `python3 install.py` outside of their **MetaSanity** installation directory. See the the [installation wiki](https://github.com/cjneely10/MetaSanity/wiki/2-Installation) for more info.
 
-Prior versions, still supported:
-v1.1
-
-Users are recommended to upgrade their **MetaSanity** installation. See See the [installation wiki](https://github.com/cjneely10/MetaSanity/wiki/2-Installation) for more information.
+Please note that users wishing to use an older version of MetaSanity must use the `install.py` script from the repository that they wish to install.
 

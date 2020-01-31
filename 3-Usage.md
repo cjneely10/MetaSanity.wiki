@@ -81,6 +81,8 @@ IS_CONTAMINATED = 5
 PATH = /usr/local/bin/gtdbtk
 --cpus = 1</code></pre>
 
+Flags can be modified, added, and deleted at any level based on the available flags in `Complete-PhyloSanity.ini` and `Complete-FuncSanity.ini`. Sections in the optional portion of the config file may be entirely omitted, if desired, by removing them or commenting them out.
+
 ## Evaluate genome set with **PhyloSanity**
 
 1. Optional - create a screen to run the pipeline using `screen -S PhyloSanity`.
@@ -110,13 +112,13 @@ PATH = /usr/local/bin/gtdbtk
 	2. This will run the `FuncSanity` pipeline on the HQNR genome set and update the output directory `Example`. It will also update the **BioMetaDB** project `ExampleSet`. Log statements will be saved to `annot.log`.
 	3. See `FuncSanity.md` for more specific info regarding output and runtime.
 
+## Output
+
+The raw output from these pipelines is voluminous! However, [these blog posts](https://cjneely10.github.io/year-archive/) provide detailed instructions on using **BioMetaDB** to query the results, and also provides an explanation of the raw outputs of this program.
+
 ## Incorporate additional analyses - Bowers et al.
 
 1. The **MetaSanity** installation directory contains a folder of associated scripts. This analysis is in `bowers_et_al_2017.py`.
 2. Add high/medium/low/incomplete quality scores to genomes that have completed **PhyloSanity** and **FuncSanity**.
 3. Run the script using the command:
 	1. `python3 /path/to/MetaSanity/Accessories/bowers_et_al_2017.py ExampleSet`
-
-## Output
-
-The raw output from these pipelines is voluminous! However, [these blog posts](https://cjneely10.github.io/year-archive/) provide detailed instructions on using **BioMetaDB** to query the results, and also provides an explanation of the raw outputs of this program.

@@ -42,4 +42,4 @@ The extracellular peptidase annotation pipeline determine putative peptidases wi
 
 ### Output
 
-All annotation information is stored in a queryable database project.
+The raw output from these pipelines is voluminous! However, [these blog posts](https://cjneely10.github.io/year-archive/) provide detailed instructions on using **BioMetaDB** to query the results, and also provides an explanation of the raw outputs of this program.

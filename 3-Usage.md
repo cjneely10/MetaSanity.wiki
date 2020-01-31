@@ -25,6 +25,60 @@ MetaSanity requires a directory of FASTA files on which to run.
 
 Each file should correspond to a single MAG/SAG/genome in FASTA format. All extensions are allowed. Ensure that the directory does not contain any files aside from the genomes you wish to analyze.
 
+MetaSanity also requires that a config file be created. A default file is available for each workflow packaged with **MetaSanity**. For example, the config file for **PhyloSanity** can be prepared as follows:
+
+Copy the default configuration file from your program package into your project directory.
+
+`cd $HOME/test-run && cp /path/to/MetaSanity/Config/Docker/PhyloSanity.ini ./`
+
+The config file `PhyloSanity.ini` can be used as-is; however, users may add additional flags or edit existing flags as needed. You can edit the config file in a terminal using `nano PhyloSanity.ini`. The file `Complete-PhyloSanity.ini` in the project package contains the currently supported flags that are available to each program in the **PhyloSanity** pipeline.
+
+<pre><code># Docker/PhyloSanity.ini
+# Default config file for running the FuncSanity pipeline
+# DO NOT edit any PATH, DATA, or DATA_DICT variables
+# Users are recommended to edit copies of this file only
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# The following pipes **MUST** be set
+
+[CHECKM]
+PATH = /usr/local/bin/checkm
+# Do not remove this next flag
+--tmpdir = /home/appuser/tmp_dir
+--aai_strain = 0.95
+-t = 1
+--pplacer_threads = 1
+FLAGS = --reduced_tree
+
+[FASTANI]
+PATH = /usr/bin/fastANI
+--fragLen = 1500
+
+[BIOMETADB]
+--db_name = Metagenomes
+--table_name = evaluation
+--alias = eval
+FLAGS = -s
+
+[CUTOFFS]
+ANI = 98.5
+IS_COMPLETE = 50
+IS_CONTAMINATED = 5
+
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# The following pipe sections may optionally be set
+# Ensure that the entire pipe section is valid,
+# or deleted/commented out, prior to running pipeline
+
+
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# Phylogeny prediction
+
+[GTDBTK]
+PATH = /usr/local/bin/gtdbtk
+--cpus = 1</code></pre>
+
 ## Evaluate genome set with **PhyloSanity**
 
 1. Optional - create a screen to run the pipeline using `screen -S PhyloSanity`.

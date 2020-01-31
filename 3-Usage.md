@@ -15,6 +15,16 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 2. Run the **FuncSanity** pipeline to annotate the HQNR genomes.
 3. Generate tab-delimited summary output for the HQNR genomes.
 
+### Prior to running
+
+MetaSanity requires a directory of FASTA files on which to run.
+
+<pre><code>MAG-directory/
+|-- MAG1.fna
+|-- MAG2.fna</code></pre>
+
+Each file should correspond to a single MAG/SAG/genome in FASTA format. All extensions are allowed. Ensure that the directory does not contain any files aside from the genomes you wish to analyze.
+
 ## Evaluate genome set with **PhyloSanity**
 
 1. Optional - create a screen to run the pipeline using `screen -S PhyloSanity`.

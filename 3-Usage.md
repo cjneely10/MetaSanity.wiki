@@ -33,6 +33,8 @@ Copy the default configuration file from your program package into your project 
 
 The config file `PhyloSanity.ini` can be used as-is; however, users may add additional flags or edit existing flags as needed. You can edit the config file in a terminal using `nano PhyloSanity.ini`. The file `Complete-PhyloSanity.ini` in the project package contains the currently supported flags that are available to each program in the **PhyloSanity** pipeline.
 
+If you are using the SourceCode installation, then each `PATH` and `DATA` value must be a valid path on your system. These values are preset in the Docker installation and do not need to be changed.
+
 <pre><code># Docker/PhyloSanity.ini
 # Default config file for running the FuncSanity pipeline
 # DO NOT edit any PATH, DATA, or DATA_DICT variables

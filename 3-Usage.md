@@ -4,7 +4,7 @@ The parameter set-up is identical for the Docker and source code installations. 
 
 This test dataset is packaged within the **MetaSanity** installation directory.
 
-You may also use the example files that are available as part of the **dbdm** project.
+You may also use the example files that are available in the [BioMetaDB](https://github.com/cjneely10/BioMetaDB) repository.
 
 Prior to running this example, ensure that your version of **MetaSanity** was installed successfully.
 
@@ -41,7 +41,7 @@ If you are using the SourceCode installation, then each `PATH` and `DATA` value 
 # Users are recommended to edit copies of this file only
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# The following pipes **MUST** be set
+# The following sections **MUST** be set
 
 [CHECKM]
 PATH = /usr/local/bin/checkm
@@ -69,8 +69,8 @@ IS_CONTAMINATED = 5
 
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# The following pipe sections may optionally be set
-# Ensure that the entire pipe section is valid,
+# The following sections may optionally be set
+# Ensure that the entire section is valid,
 # or deleted/commented out, prior to running pipeline
 
 
@@ -116,9 +116,10 @@ Flags can be modified, added, and deleted at any level based on the available fl
 
 The raw output from these pipelines is voluminous! However, [these blog posts](https://cjneely10.github.io/year-archive/) provide detailed instructions on using **BioMetaDB** to query the results, and also provides an explanation of the raw outputs of this program.
 
-## Incorporate additional analyses - Bowers et al.
+## Incorporate additional analyses
 
-1. The **MetaSanity** installation directory contains a folder of associated scripts. This analysis is in `bowers_et_al_2017.py`.
-2. Add high/medium/low/incomplete quality scores to genomes that have completed **PhyloSanity** and **FuncSanity**.
-3. Run the script using the command:
-	1. `python3 /path/to/MetaSanity/Accessories/bowers_et_al_2017.py ExampleSet`
+**BioMetaDB** provides an easy-to-use scripting API for incorporating **MetaSanity** results into your own code. The **MetaSanity** installation directory contains a folder of associated scripts, including the analysis described in [Bowers et al. 2017](https://www.nature.com/articles/nbt.3893).
+
+This analysis is `bowers_et_al_2017.py`, which we will use to add high/medium/low/incomplete quality scores to genomes that have completed **PhyloSanity** and **FuncSanity** workflows. Run the script using the command:
+
+`python3 /path/to/MetaSanity/Accessories/bowers_et_al_2017.py ExampleSet`

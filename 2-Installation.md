@@ -16,6 +16,10 @@ Run the install script to download **MetaSanity**. For example, `python3 install
 
 Users are strongly advised to use the default version of this software. However, users who wish to use the source code may install MetaSanity using `python3 install.py -s sourcecode_installation`. The source code installation requires that individual program dependencies are individually installed on the host computer. See the [source code installation wiki](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) for more info.
 
+**Important Note on updating to MetaSanity v1.2.0**
+
+Version 1.2 no longer requires aliases to be set in the user's `.bashrc`. If you have either `MetaSanity` or `dbdm` set as an alias, please remove them and restart your bash session prior to running your update.
+
 <pre><code>usage: install.py [-h] [-s SECTIONS] [-t DOWNLOAD_TYPE] [-v VERSION]
 
 Download MetaSanity package

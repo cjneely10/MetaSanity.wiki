@@ -102,7 +102,7 @@ For example, navigate to the directory containing the `signalp-4.1` installation
 
 ### Optional installation
 
-Two means to make **MetaSanity** callable:
+Make **MetaSanity** callable:
 
 - Create a softlink to any location on your path (in this case, the user's `bin` directory).
   - `ln -s /path/to/MetaSanity/MetaSanity.py ~/bin/MetaSanity`

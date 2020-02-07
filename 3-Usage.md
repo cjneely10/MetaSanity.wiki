@@ -57,7 +57,7 @@ PATH = /usr/bin/fastANI
 --fragLen = 1500
 
 [BIOMETADB]
---db_name = Metagenomes
+--db_name = MSResults
 --table_name = evaluation
 --alias = eval
 FLAGS = -s

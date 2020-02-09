@@ -109,3 +109,7 @@ Make **MetaSanity** callable:
   - `ln -s /path/to/MetaSanity/Accessories/* ~/bin/`
 
 Restart the bash session to initialize this change.
+
+## Confirming a valid installation
+
+

@@ -101,8 +101,8 @@ Flags can be modified, added, and deleted at any level based on the available fl
 ## Annotate the genome set with **FuncSanity**
 
 1. Copy the default **FuncSanity** config file from `Config/` for your installation to the project directory and rename using `cp /path/to/Config/FuncSanity.ini /path/to/project_dir/Example_annot.ini`
-2. If your dataset contains genomes for archaea or gram positive bacteria, generate a `type_file` that includes these genomes. See `FuncSanity.md` for more information.
-	1. Fortunately, this file can be automatically generated using the `generate-typefile.py` script in the `MetaSanity/Accessories/` folder of the **MetaSanity** installation. Assuming that the directory contents are on your path, generate the type-file `typefile.list` by using: `generate-typefile.py MSResults`
+2. If your dataset contains genomes for archaea or gram positive bacteria, generate a `type_file` that includes these genomes.
+	1. This file can be automatically generated using the `generate-typefile.py` script in the `MetaSanity/Accessories/` folder of the **MetaSanity** installation. Assuming that the directory contents are on your path, generate the type-file `typefile.list` by using: `generate-typefile.py MSResults`
 3. Edit the config file to add or remove parameters for each step. The default values correspond to values used in testing.
 	1. If you do not wish to run a particular optional section of the pipeline, comment out its corresponding region in the config file.
 	2. If you are using the `--prokka` flag, indicating to use PROKKA gene calls in downstream analyses, ensure that the PROKKA config section is valid.

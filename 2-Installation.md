@@ -18,7 +18,7 @@ Users are strongly advised to use the default version of this software. However,
 
 **Important Note on updating to MetaSanity v1.2.0**
 
-Version 1.2 no longer requires aliases to be set in the user's `.bashrc`. If you have either `MetaSanity` or `dbdm` set as an alias, please remove them and restart your bash session prior to running your update. Also, please ensure that line 48 of your `MetaSanity.py` script reads as `BIOMETADB = "dbdm"`
+Version 1.2 no longer requires aliases to be set in the user's `.bashrc`. If you have either `MetaSanity` or `dbdm` set as an alias, please remove them and restart your bash session prior to running your update.
 
 <pre><code>usage: install.py [-h] [-s SECTIONS] [-t DOWNLOAD_TYPE] [-v VERSION]
 
@@ -33,7 +33,7 @@ optional arguments:
   -t DOWNLOAD_TYPE, --download_type DOWNLOAD_TYPE
                         Download type for scripts. Select from: Docker,SourceCode (def Docker)
   -v VERSION, --version VERSION
-                        Version to download. (def v1.1)</code></pre>
+                        Version to download. (def v1.2.0)</code></pre>
 
 The `install.py` script may now be deleted.
 Change directory into the MetaSanity download location. For example, `cd MetaSanity`.
@@ -112,4 +112,15 @@ Restart the bash session to initialize this change.
 
 ## Confirming a valid installation
 
+Prior to running your `MetaSanity.py` script, ensure ALL of the following:
 
+- The `DOWNLOAD_DIRECTORY` is the correct location of the MetaSanity directory (line 29).
+- The `VERSION` is `v1.2.0` (line 31).
+
+If you are using any of the recommended programs listed above make sure that their paths are correct (lines 38-42)
+
+If you installed databases in a separate location than in the **MetaSanity** installation directory, ensure that lines 50-60 are valid.
+
+If you are using the source code installation, ensure that line 34 is the location of the `pipedm.py` script.
+
+Your installation is complete!

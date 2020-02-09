@@ -38,10 +38,6 @@ optional arguments:
 The `install.py` script may now be deleted.
 Change directory into the MetaSanity download location. For example, `cd MetaSanity`.
 
-**Important Note on updating to MetaSanity v1.2.0**
-
-Version 1.2 no longer requires aliases to be set in the user's `.bashrc`. If you have either `MetaSanity` or `dbdm` set as an alias, please remove them and restart your bash session prior to running your update.
-
 ### Download script
 
 **MetaSanity** relies on a series of databases to compute its evaluation and annotation pipelines.

@@ -1,4 +1,4 @@
-## Installation
+## Installation - Docker
 Install **MetaSanity** by using its install Python3 script. Download the script from this repository.
 
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py`
@@ -17,9 +17,6 @@ Install the `argparse` and `wheel` packages by using `pip3 install argparse whee
 ### Install script
 
 Run the install script to download **MetaSanity**. For example, `python3 install.py` will download the default installation (Docker image - `docker` must be in the user's PATH to run this installation).
-
-**Note**
-Users are strongly advised to use the default version of this software. However, users who wish to use the source code may install MetaSanity using `python3 install.py -s sourcecode_installation`. The source code installation requires that individual program dependencies are individually installed on the host computer. See the [source code installation wiki](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) for more info.
 
 **Important Note on updating to MetaSanity v1.2.0**
 

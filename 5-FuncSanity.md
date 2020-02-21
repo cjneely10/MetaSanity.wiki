@@ -2,7 +2,7 @@
 to structurally and functionally annotate contig data.
 
 ## Rationale
-**PhyloSanity** uses a [config file](#func-config) to run its analysis. Its pipeline is generated from the following programs:
+**PhyloSanity** uses a [config file](#func-config) and a [type file](#func-type) to run its analysis. Its pipeline is generated from the following programs:
 
 ### Prodigal v2.6.3
 
@@ -67,7 +67,7 @@ Running **FuncSanity** requires a configuration file, a directory of genomes, an
     - --type_file (-t): type_file, formatted as `'file_name.fna\t[Archaea/Bacteria]\t[gram+/gram-]\n'`
         - This argument is only required if running the **peptidase** portion of the pipeline on non gram- bacteria.
 
-## FuncSanity type file
+## <a name="func-type"></a> FuncSanity type file
 
 The default settings run searches for gram negative bacteria, but users may also search for gram positive bacteria and archaea. 
 This info for relevant genomes should be provided in a separate file and passed to `MetaSanity` from the command line using the `-t` flag. 

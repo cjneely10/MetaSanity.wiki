@@ -20,7 +20,7 @@ Run the install script to download **MetaSanity**. For example, `python3 install
 
 **Important Note on updating to MetaSanity v1.2.0**
 
-Version 1.2 no longer requires aliases to be set in the user's `.bashrc`. If you have either `MetaSanity` or `dbdm` set as an alias, please remove them and restart your bash session prior to running your update.
+Version 1.2 no longer requires aliases to be set in the user's `.bashrc`. If you are updating from an earlier version of **MetaSanity** and have either `MetaSanity` or `dbdm` set as an alias, please remove them and restart your bash session prior to running your update.
 
 <pre><code>usage: install.py [-h] [-s SECTIONS] [-t DOWNLOAD_TYPE] [-v VERSION]
 

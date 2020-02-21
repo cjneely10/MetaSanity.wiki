@@ -128,8 +128,6 @@ PATH = /usr/local/bin/gtdbtk
 	  is_non_redundant	True                	10        	10          
 	   is_contaminated	False               	7         	10          
 ---------------------------------------------------------------------------------------------</code></pre>
-    
-
 
 - General Notes
     - CheckM and GTDBtk are both high memory-usage programs, often exceeding 100 GB. Use caution when multithreading. CheckM is required to run this pipeline.

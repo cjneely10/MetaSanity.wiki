@@ -126,6 +126,6 @@ If you installed databases in a separate location than in the **MetaSanity** ins
 
 If you are using the source code installation, ensure that line 34 is the location of the `pipedm.py` script.
 
-Your installation is complete! See the [full example](https://github.com/cjneely10/MetaSanity/wiki/5-Full-Example) to 
-test your installation and to learn how to use **MetaSanity**! Learn more about [**PhyloSanity**](https://github.com/cjneely10/MetaSanity/wiki/3-PhyloSanity) and 
-[**FuncSanity**](https://github.com/cjneely10/MetaSanity/wiki/4-FuncSanity) on their wiki pages!
+Your installation is complete! See the [full example](https://github.com/cjneely10/MetaSanity/wiki/3-Full-Example) to 
+test your installation and to learn how to use **MetaSanity**! Learn more about [**PhyloSanity**](https://github.com/cjneely10/MetaSanity/wiki/4-PhyloSanity) and 
+[**FuncSanity**](https://github.com/cjneely10/MetaSanity/wiki/5-FuncSanity) on their wiki pages!

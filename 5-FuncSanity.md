@@ -203,36 +203,42 @@ individual program arguments. Debugging and error messages will be saved to `ann
 - This pipeline will generate a series of tables - a summary table, whose name is user-provided in the config file, as 
 well as an individual table for each genome provided that describes annotations for each protein sequence identified
 from the starting contigs.
-- View the summary tables using `dbdm SUMMARIZE -c MSResults/`. Each genome analyzed will output a version of the table below.
+- View the summary tables using `dbdm SUMMARIZE -c MSResults/`. Each genome analyzed will output a version of the table below, with the `Database` column populated by the results of each program in the pipeline.
 
-<pre><code>SUMMARIZE: View summary of all tables in database
+<pre><code>SUMMARIZE:  View summary of all tables in database
  Project root directory:  MSResults
  Name of database:    MSResults.db
 
-**********************************************************************************************
-          Table Name: tobg-cpc-51 
-  Number of Records:        4167/4167      
+*********************************************************************************************
+         Table Name:  gimesia-maris-uba2506
+  Number of Records:  5862/5862
+            Database  Average               Std Dev     
+      phage_contig_1  0.000                 0.000       
+      phage_contig_2  0.000                 0.000       
+      phage_contig_3  0.000                 0.000       
+          prophage_1  0.000                 0.000       
+          prophage_2  0.000                 0.026       
+          prophage_3  0.000                 0.000       
+---------------------------------------------------------------------------------------------
 
-             Database Average               Std Dev     
+            Database  Most Frequent         Number      Total Count 
+                cazy  CE10                  16          156         
+                 cdd  cd00156 IPR001789...  77          1767        
+               hamap  MF_00167 IPR00375...  8           468         
+    is_extracellular  False                 128         130         
+                  ko  K02456 general se...  70          1879        
+         merops_pfam  PF05569               12          130         
+             panther  PTHR30093             141         3644        
+                pfam  PF07596 IPR011453...  144         4079        
+              prodom  PD009007              10          54          
+              prokka  hypothetical prot...  256         480         
+                sfld  SFLDS00029 IPR007...  16          55          
+               smart  SM00710 IPR006626...  291         904         
+         superfamily  SSF52540 IPR02741...  256         3675        
+             tigrfam  TIGR02532 IPR0129...  125         1099        
+---------------------------------------------------------------------------------------------</code></pre>
 
-  num_phage_contigs_1 0.000                 0.000       
-  num_phage_contigs_2 0.001                 0.046       
-  num_phage_contigs_3 0.000                 0.000       
-      num_prophages_1 0.000                 0.000       
-      num_prophages_2 0.000                 0.000       
-      num_prophages_3 0.000                 0.000       
-----------------------------------------------------------------------------------------------
-
-          Database  Most Frequent         Number      Total Count 
-
-              cazy  GT41                  23          106         
-  is_extracellular  False                 1715        1746        
-                ko  K08884                25          1387        
-       merops_pfam  PF00082               9           132         
-            prokka  atsA_12               19          567         
--------------------------------------------------------------------------------------------</code></pre>
-
-This is an excerpt of the table summarizing putative metabolic functions and raw peptidase counts for the entire genome set. Large sections of it have been omitted below.
+Below is an excerpt of the table summarizing putative metabolic functions and raw peptidase counts for the entire genome set. Large sections of it have been omitted below.
 
 - View the summary table using `dbdm SUMMARIZE -c MSResults/ -t functions`
 

@@ -92,4 +92,4 @@ Below are simplified instructions for downloading, extracting, and preparing all
 
 ### Program installation
 
-**MetaSanity** uses config files to run its analysis. Within the config file for your run, change the values of the `PATH` variables to reflect your system's installation. Otherwise, using the SourceCode is identical to using the Docker installation. See the [usage wiki](https://github.com/cjneely10/MetaSanity/wiki/3-Usage) for more information.
+**MetaSanity** uses config files to run its analysis. Within the config file for your run, change the values of the `PATH` variables to reflect your system's installation. Otherwise, using the SourceCode is identical to using the Docker installation. See the [usage wiki](https://github.com/cjneely10/MetaSanity/wiki/3-Full-Example) for more information.

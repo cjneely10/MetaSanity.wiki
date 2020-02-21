@@ -4,16 +4,21 @@ Install **MetaSanity** by using its install Python3 script. Download the script 
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py`
 
 ### Python virtual environment
-This script requires `python3` with the `argparse` and `wheel` packages installed. `wget`, `git`, `sed`, and `pip3` are also required. Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
+Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
 
-Create the environment and give it an appropriate name. For example, to create an environment named "metasanity", run `python3 -m venv metasanity`.
+Create the environment and give it an appropriate name. For example, to create an environment named "metasanity", run `python3 -m venv metasanity_env`.
 
-Once created, initiate the python virtual environment using `source /path/to/metasanity/bin/activate`.
+Once created, initiate the python virtual environment using `source metasanity_env/bin/activate`.
+
+Install the `argparse` and `wheel` packages by using `pip3 install argparse wheel`. 
+
+`docker`, `wget`, `git`, and `sed`, are also required. 
 
 ### Install script
 
 Run the install script to download **MetaSanity**. For example, `python3 install.py` will download the default installation (Docker image - `docker` must be in the user's PATH to run this installation).
 
+**Note**
 Users are strongly advised to use the default version of this software. However, users who wish to use the source code may install MetaSanity using `python3 install.py -s sourcecode_installation`. The source code installation requires that individual program dependencies are individually installed on the host computer. See the [source code installation wiki](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) for more info.
 
 **Important Note on updating to MetaSanity v1.2.0**
@@ -121,4 +126,6 @@ If you installed databases in a separate location than in the **MetaSanity** ins
 
 If you are using the source code installation, ensure that line 34 is the location of the `pipedm.py` script.
 
-Your installation is complete!
+Your installation is complete! See the [full example](https://github.com/cjneely10/MetaSanity/wiki/5-Full-Example) to 
+test your installation and to learn how to use **MetaSanity**! Learn more about [**PhyloSanity**](https://github.com/cjneely10/MetaSanity/wiki/3-PhyloSanity) and 
+[**FuncSanity**](https://github.com/cjneely10/MetaSanity/wiki/4-FuncSanity) on their wiki pages!

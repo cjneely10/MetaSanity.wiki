@@ -41,6 +41,7 @@ Below are simplified instructions for downloading, extracting, and preparing all
     - configparser
     - luigi
     - pandas
+    - BioMetaDB
     - `sudo pip3 install Cython argparse configparser luigi pandas`
 - External programs and their dependencies
     - [**PhyloSanity**](https://github.com/cjneely10/MetaSanity/wiki/Usage)

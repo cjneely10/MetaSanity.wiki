@@ -11,7 +11,7 @@ Move this script to the directory containing your MetaSanity installation.
     MetaSanity/
     install.py</code></pre>
 
-MetaSanity v1.1.1 update will retain data directories that were provided in the prior installation. Check your new `MetaSanity.py` script to ensure that the locations match the former script, which has been renamed to `MetaSanity.py.prior`.
+MetaSanity v1.1.1 update and onward will retain data directories that were provided in the prior installation. Check your new `MetaSanity.py` script to ensure that the locations match the former script, which has been renamed to `MetaSanity.py.prior`.
 
 Run the install script from the python environment in which you first installed **MetaSanity** by using `python3 install.py` for the Docker installation, or `python3 install.py -s sourcecode_installation` for the source code installation.
 

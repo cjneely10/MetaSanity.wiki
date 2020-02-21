@@ -6,7 +6,7 @@ Install **MetaSanity** by using its install Python3 script. Download the script 
 ### Python virtual environment
 Users are recommended to install **MetaSanity** within a separate python virtual environment, as packages within this software may conflict with existing package installations.
 
-Create the environment and give it an appropriate name. For example, to create an environment named "metasanity", run `python3 -m venv metasanity_env`.
+Create the environment and give it an appropriate name. For example, to create an environment named "metasanity_env", run `python3 -m venv metasanity_env`.
 
 Once created, initiate the python virtual environment using `source metasanity_env/bin/activate`.
 

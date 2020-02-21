@@ -45,7 +45,13 @@ Change directory into the MetaSanity download location. For example, `cd MetaSan
 **MetaSanity** relies on a series of databases to compute its evaluation and annotation pipelines.
 
 The script `download-data.py` in the program package is available to easily download all needed database files into the **MetaSanity** installation.
-Run the script to download all required databases. For example, `python3 download-data.py`. This will download and extract ~46GB of database files into the **MetaSanity** directory. 
+
+Run the script to download all required databases. 
+
+`python3 download-data.py`. 
+
+This will download and extract ~46GB of database files into the **MetaSanity** directory. 
+
 Users may elect only to download a subset of these databases. For example, 
 
 `python3 download-data.py -d kofamscan,peptidase,virsorter` 

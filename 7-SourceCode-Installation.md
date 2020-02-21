@@ -72,5 +72,23 @@ See the [installation wiki](https://github.com/cjneely10/MetaSanity/wiki/2-Insta
             - [`merops-as-pfams.txt`](https://github.com/cjneely10/MetaSanity/blob/master/Sample/Data/merops-as-pfams.txt)
 
 ### Program installation
+**Important note for Source Code usage**:
 
-**MetaSanity** uses config files to run its analysis. Within the config file for your run, change the values of the `PATH` variables to reflect your system's installation. Otherwise, using the SourceCode is identical to using the Docker installation. See the [usage wiki](https://github.com/cjneely10/MetaSanity/wiki/3-Full-Example) for more information.
+**MetaSanity** uses config files to run its analysis. Within the config file for your run, change the values of the `PATH` variables to reflect your system's installation. Otherwise, using the SourceCode is identical to using the Docker installation. See the [full example](https://github.com/cjneely10/MetaSanity/wiki/3-Full-Example) for more information.
+
+### Prior to first run
+
+Prior to running your `MetaSanity.py` script, ensure ALL of the following:
+
+- The `DOWNLOAD_DIRECTORY` is the correct location of the MetaSanity directory (line 29).
+- The `VERSION` is `v1.2.0` (line 31).
+
+If you are using any of the recommended programs listed above make sure that their paths are correct (lines 38-42)
+
+If you installed databases in a separate location than in the **MetaSanity** installation directory, ensure that lines 50-60 are valid.
+
+Ensure that line 34 is the location of the `pipedm.py` script.
+
+Your installation is complete! See the [full example](https://github.com/cjneely10/MetaSanity/wiki/3-Full-Example) to 
+test your installation and to learn how to use **MetaSanity**! Learn more about [**PhyloSanity**](https://github.com/cjneely10/MetaSanity/wiki/4-PhyloSanity) and 
+[**FuncSanity**](https://github.com/cjneely10/MetaSanity/wiki/5-FuncSanity) on their wiki pages!

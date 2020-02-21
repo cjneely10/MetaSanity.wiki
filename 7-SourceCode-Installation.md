@@ -1,6 +1,6 @@
 **MetaSanity** is available for download as a source code version. The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed.
 
-## Installation - Docker
+## Installation - Source Code
 Install **MetaSanity** by using its install Python3 script. Download the script from this repository.
 
 `wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py`

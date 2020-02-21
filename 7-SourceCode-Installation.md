@@ -1,34 +1,14 @@
 **MetaSanity** is available for download as a source code version. The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed.
 
+Install MetaSanity by using its install Python3 script. Download the script from this repository.
+
+wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py
+
 **Note**
 Users are strongly advised to use the default version of this software. However, users who wish to use the source code may install MetaSanity using `python3 install.py -s sourcecode_installation`. The source code installation requires that individual program dependencies are individually installed on the host computer. See the [source code installation wiki](https://github.com/cjneely10/MetaSanity/wiki/7-SourceCode-Installation) for more info.
 
 ### Data dependencies
-Below are simplified instructions for downloading, extracting, and preparing all required databases. See each program's main website for additional instructions. When configuring `MetaSanity.py`, edit each path variable individually with the location of each database on the file system.
-
-- [GTDBtk](https://github.com/Ecogenomics/GTDBTk)
-    - Download and extract the `.tar.gz`.
-    - `wget https://data.ace.uq.edu.au/public/gtdb/data/releases/release89/89.0/gtdbtk_r89_data.tar.gz`
-    - `tar -xzf gtdbtk_r89_data.tar.gz`
-- [CheckM](https://data.ace.uq.edu.au/public/CheckM_databases/)
-    - Download and extract the `.tar.gz` file.
-    - `wget https://data.ace.uq.edu.au/public/CheckM_databases/checkm_data_2015_01_16.tar.gz`
-    - `tar -xzf checkm_data_2015_01_16.tar.gz`
-- [kofamscan](ftp://ftp.genome.jp/pub/db/kofam/)
-    - Download `ko_list.gz` and `profiles.tar.gz` and extract to its own directory.
-    - `wget ftp://ftp.genome.jp/pub/db/kofam/profiles.tar.gz`
-    - `tar -xzf profiles.tar.gz`
-    - `wget ftp://ftp.genome.jp/pub/db/kofam/ko_list.gz`
-    - `gunzip ko_list.gz`
-- Peptidase
-    - A single directory must contain the following database files:
-        - dbCAN hmm profiles, available [here](http://csbl.bmb.uga.edu/dbCAN2/download.php)
-        - MEROPS hmm profiles, available [here](https://www.dropbox.com/s/8pskp3hlkdnt6zm/MEROPS.pfam.hmm?dl=0)
-        - [`merops-as-pfams.txt`](https://github.com/cjneely10/MetaSanity/blob/master/Sample/Data/merops-as-pfams.txt)
-- [VirSorter](https://github.com/simroux/VirSorter)
-    - `cd [virsorter-folder]`
-    - `wget https://zenodo.org/record/1168727/files/virsorter-data-v2.tar.gz`
-    - `tar -xzf virsorter-data-v2.tar.gz`
+See the [installation wiki](https://github.com/cjneely10/MetaSanity/wiki/2-Installation#download-script) for instructions on downloading all required data.
 
 ## Source Code Installation
 

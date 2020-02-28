@@ -1,7 +1,5 @@
 This wiki page will provide an example use of **MetaSanity** to annotate a set of metagenome assembled genomes (MAGs). A more detailed description of how the genomes are processed can be found [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-Running-PhyloSanity/), [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-Running-FuncSanity/), and [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-BioMetaDB/)
 
-The parameter set-up is identical for the Docker and source code installations. This wiki is apropos for either version.
-
 This test dataset is packaged in the `ExampleSet` directory within the **MetaSanity** installation directory
 
 Prior to running this example, ensure that your version of **MetaSanity** was installed successfully.
@@ -17,14 +15,9 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 Ensure your MetaSanity Python environment is activated, if applicable.
 
 Create a project directory to house the results from your **MetaSanity** run. In this case, we will name it `ExampleRun`.
-Move into this directory and create a folder named `genomes`. Copy the template `PhyloSanity.ini` file from your **MetaSanity**
-installation directory into this directory.
+Move into this directory and create a folder named `genomes`.
 
-`mkdir ExampleRun && cd Example Run`
-
-`mkdir genomes && cp /path/to/MetaSanity/Config/Docker/PhyloSanity.ini ./`
-
-Note that source code users' template files will be housed in `Config/SourceCode`.
+`mkdir ExampleRun && cd ExampleRun && mkdir genomes`
 
 Now, copy the files from the `ExampleSet` directory within your **MetaSanity** installation into the `genomes` directory.
 Note that, while the results on this wiki page summarize the results of all 10 MAGs, you may wish to analyze a smaller number
@@ -36,7 +29,7 @@ MetaSanity also requires that a config file be created. Copy the default configu
 
 `cp /path/to/MetaSanity/Config/Docker/PhyloSanity.ini ./`
 
-The config file `PhyloSanity.ini` can be used as-is; however, users may add additional flags or edit existing flags as needed. You can edit the config file in a terminal using `nano PhyloSanity.ini`. The file `Complete-PhyloSanity.ini` in the project package contains the currently supported flags that are available to each program in the **PhyloSanity** pipeline.
+The config file `PhyloSanity.ini` can be used as-is; however, users may add additional flags or edit existing flags as needed. You can edit the config file using any text editor (nano, vim, etc). The file `Complete-PhyloSanity.ini` in the project package contains the currently supported flags that are available to each program in the **PhyloSanity** pipeline.
 
 If you are using the SourceCode installation, then each `PATH` and `DATA` value must be a valid path on your system. These values are preset in the Docker installation and do not need to be changed.
 
@@ -213,16 +206,23 @@ Run **FuncSanity** using the command:
 
 ## BioMetaDB quick demo
 The raw output from these pipelines is voluminous! However, [this blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Output/) 
-provides an explanation of the raw outputs of this program.
+provides an explanation of all outputs.
 
-BioMetaDB provides a useful way of parsing your **MetaSanity** results. [This blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-BioMetaDB/)
+**BioMetaDB** provides a useful way of parsing your **MetaSanity** results. [This blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-BioMetaDB/)
 provides a more complete explanation of the features and functionality that **BioMetaDB** offers.
+
+**BioMetaDB** is an SQL-command line interface that generates SQLite3 database tables. 
+
+**PhyloSanity** additionally outputs a table named `evaluation` that summarizes the MAG statistics and provides putative phylogeny. 
+
+**FuncSanity** outputs a table named `functions` with raw counts and metabolic pathway completion estimates. Additionally, every
+MAG that was analyzed will have its own table. 
 
 Here, we will use **BioMetaDB** to generate tab-delimited summary files of the results of our example set. If you are not
 currently in the `ExampleRun` directory, `cd` to this location.
 
-For any MAG that passed the quality filter that we set in **PhyloSanity**, we wish to view summary statistics for each genome's
-annotation, to output these annotations as FASTA records, and to output a summary file to upload into Excel.
+For any MAG that passed the quality filter that we set in **PhyloSanity**, we wish to output these annotations as FASTA records, 
+and to output a summary file to upload into Excel.
 
 We can complete this simply by using:
 
@@ -245,7 +245,7 @@ We can display summary output to the terminal in a similar fashion:
 
 `dbdm SUMMARIZE -t functions`
 
-`dbdm SUMMARIZE -t [genome-name]`
+`dbdm SUMMARIZE -t [mag-name]`
 
 ## Using your own genomes
 

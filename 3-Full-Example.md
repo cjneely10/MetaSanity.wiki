@@ -208,15 +208,11 @@ Run **FuncSanity** using the command:
 The raw output from these pipelines is voluminous! However, [this blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Output/) 
 provides an explanation of all outputs.
 
-**BioMetaDB** provides a useful way of parsing your **MetaSanity** results. [This blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-BioMetaDB/)
-provides a more complete explanation of the features and functionality that **BioMetaDB** offers.
+**BioMetaDB** provides a useful way of parsing your **MetaSanity** results. **BioMetaDB** is an SQL-command line interface that generates SQLite3 database tables. 
 
-**BioMetaDB** is an SQL-command line interface that generates SQLite3 database tables. 
+**PhyloSanity** outputs a table named `evaluation` that summarizes the MAG statistics and provides putative phylogeny. 
 
-**PhyloSanity** additionally outputs a table named `evaluation` that summarizes the MAG statistics and provides putative phylogeny. 
-
-**FuncSanity** outputs a table named `functions` with raw counts and metabolic pathway completion estimates. Additionally, every
-MAG that was analyzed will have its own table. 
+**FuncSanity** outputs a table named `functions` with raw counts and metabolic pathway completion estimates. Additionally, every MAG that was analyzed will have its own table. 
 
 Here, we will use **BioMetaDB** to generate tab-delimited summary files of the results of our example set. If you are not
 currently in the `ExampleRun` directory, `cd` to this location.
@@ -248,5 +244,8 @@ We can display summary output to the terminal in a similar fashion:
 `dbdm SUMMARIZE -t [mag-name]`
 
 ## Using your own genomes
+
+[This blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-BioMetaDB/)
+provides a more complete explanation of the features and functionality that **BioMetaDB** offers.
 
 For further examples of using **MetaSanity**, see [this series of blog posts](https://cjneely10.github.io/year-archive/)!

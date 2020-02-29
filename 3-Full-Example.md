@@ -112,7 +112,7 @@ contains the currently supported flags that are available to each program in the
 # Users are recommended to edit copies of this file only
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# The following pipes **MUST** be set
+# The following **MUST** be set
 
 [PRODIGAL]
 PATH = /usr/bin/prodigal

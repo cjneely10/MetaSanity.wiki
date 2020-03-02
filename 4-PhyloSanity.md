@@ -40,12 +40,12 @@ and contamination, redundancy, and, optionally, phylogeny, respectively.
 
 Each file within the folder passed to `--directory` should contain a single genome/MAG/SAG in simple FASTA format:
 
-```>MAG_contig_1
+```
+>MAG_contig_1
 ATCGAAA
 >MAG_contig_2
-TTTAGCAA```
-
-`...`
+TTTAGCAA
+```
     
 ## <a name="phylo-config"></a> PhyloSanity config file
 

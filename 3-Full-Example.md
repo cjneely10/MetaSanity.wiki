@@ -25,6 +25,15 @@ if you choose - simply copy a smaller subset of the files into your `genomes` di
 
 `cp /path/to/MetaSanity/ExampleSet/* genomes/`
 
+**Note**: each file within the folder passed to `--directory` consists of a single MAG in FASTA format:
+
+```
+>MAG_contig_1
+ATCGAAA
+>MAG_contig_2
+TTTAGCAA
+```
+
 MetaSanity also requires that a config file be created. Copy the default configuration file from your program package into your project directory.
 
 `cp /path/to/MetaSanity/Config/Docker/PhyloSanity.ini ./`

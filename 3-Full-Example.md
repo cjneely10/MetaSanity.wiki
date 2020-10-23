@@ -245,7 +245,7 @@ We can display summary output to the terminal in a similar fashion:
 
 ## Using your own genomes
 
-[This blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-BioMetaDB/)
+[This blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-3-BioMetaDB/)
 provides a more complete explanation of the features and functionality that **BioMetaDB** offers.
 
 For further examples of using **MetaSanity**, see [this series of blog posts](https://cjneely10.github.io/year-archive/)!

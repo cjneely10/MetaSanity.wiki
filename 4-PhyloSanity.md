@@ -35,6 +35,17 @@ Running **PhyloSanity** requires a configuration file and a directory of genomes
 **PhyloSanity** detects existing data and can re-run steps to repeat specific portions of the pipeline. For example, deleting the `checkm_results` folder, the `fastani_results` folder, or the `gtdbtk_results` folder will cause its portion
 of the pipeline to be rerun. By default, **PhyloSanity** parses results contained in these folders to determine completion 
 and contamination, redundancy, and, optionally, phylogeny, respectively.
+
+## FASTA File Format
+
+Each file within the folder passed to `--directory` should contain a single genome/MAG/SAG in simple FASTA format:
+
+```
+>MAG_contig_1
+ATCGAAA
+>MAG_contig_2
+TTTAGCAA
+```
     
 ## <a name="phylo-config"></a> PhyloSanity config file
 

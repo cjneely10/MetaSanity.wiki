@@ -67,6 +67,17 @@ Running **FuncSanity** requires a configuration file, a directory of genomes, an
     - --type_file (-t): type_file, formatted as `'file_name.fna\t[Archaea/Bacteria]\t[gram+/gram-]\n'`
         - This argument is only required if running the **peptidase** portion of the pipeline on non gram- bacteria.
 
+## FASTA File Format
+
+Each file within the folder passed to `--directory` should contain a single genome/MAG/SAG in simple FASTA format:
+
+```
+>MAG_contig_1
+ATCGAAA
+>MAG_contig_2
+TTTAGCAA
+```
+
 ## <a name="func-type"></a> FuncSanity type file
 
 The default settings run searches for gram negative bacteria, but users may also search for gram positive bacteria and archaea. 

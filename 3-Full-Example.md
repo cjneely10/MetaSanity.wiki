@@ -1,4 +1,4 @@
-This wiki page will provide an example use of **MetaSanity** to annotate a set of metagenome assembled genomes (MAGs). A more detailed description of how the genomes are processed can be found [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-Running-PhyloSanity/), [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-Running-FuncSanity/), and [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-BioMetaDB/)
+This wiki page will provide an example use of **MetaSanity** to annotate a set of metagenome assembled genomes (MAGs). A more detailed description of how the genomes are processed can be found [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-1-Running-PhyloSanity/), [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-2-Running-FuncSanity/), and [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-3-BioMetaDB/)
 
 This test dataset is packaged in the `ExampleSet` directory within the **MetaSanity** installation directory
 
@@ -24,6 +24,15 @@ Note that, while the results on this wiki page summarize the results of all 10 M
 if you choose - simply copy a smaller subset of the files into your `genomes` directory.
 
 `cp /path/to/MetaSanity/ExampleSet/* genomes/`
+
+**Note**: each file within the folder passed to `--directory` consists of a single MAG in FASTA format:
+
+```
+>MAG_contig_1
+ATCGAAA
+>MAG_contig_2
+TTTAGCAA
+```
 
 MetaSanity also requires that a config file be created. Copy the default configuration file from your program package into your project directory.
 

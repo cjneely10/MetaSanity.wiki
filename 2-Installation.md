@@ -1,6 +1,8 @@
 # Installation - Docker
 
-#### *GTDB-Tk r95 update! (for current users)*
+#### *GTDB-Tk r95 update!*
+This section is for current users - proceed to **Step 1** if this is your first time downloading MetaSanity.
+
 We have updated the latest **MetaSanity** docker image to include GTDB-Tk r95!
 
 **Update instructions** Ensure your python environment is activated (if needed). From the path that contains the `install.py` script:

@@ -5,7 +5,21 @@ This section is for current users - proceed to **Step 1** if this is your first 
 
 We have updated the latest **MetaSanity** docker image to include GTDB-Tk r95!
 
-**Update instructions** Ensure your python environment is activated (if needed). From the path that contains the `install.py` script:
+**Update instructions** Ensure your python environment is activated (if needed). If you do not still have the `install.py` script from your original installation, download it in the directory that contains your MetaSanity installation:
+
+```
+wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py
+```
+
+Your directory should look like:
+
+```
+|- install.py
+|- MetaSanity/
+...
+```
+
+From the path that contains the `install.py` script:
 
 ```
 python3 install.py

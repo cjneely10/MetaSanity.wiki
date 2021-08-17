@@ -1,3 +1,59 @@
+# Installation - Conda
+
+Ensure you have the conda package `mamba` installed in your `(base)` environment:
+
+```shell
+conda install mamba -n base -c conda-forge
+```
+
+Run the following commands within a drive that has >120GB of storage space available:
+
+```shell
+git clone https://github.com/cjneely10/MetaSanity.git
+cd MetaSanity
+git checkout v1.3.0
+mamba env create -f environment.yml
+./conda-install.sh
+```
+
+The `MetaSanity.py` path is manually updated to match the user's likely system pathing. 
+Confirm that the `DOWNLOAD_DIRECTORY` variable on `line 29` is a valid location on your system.
+
+If you would like to use InterProScan, SignalP, or RNAmmer, ensure they are installed on your system. You do **not** need to provide their installation locations on `lines 38-42` (this step is reserved for Docker installation only).
+
+Should the install script fail at the virsorter db setup, comment out line and re-run setup script. User will need to manually download data via the virsorter documentation.
+
+### (optional) Make **MetaSanity** callable
+
+- Create a softlink to any location on your path (in this case, the user's `bin` directory).
+  - `ln -s /path/to/MetaSanity/build/MetaSanity.py ~/bin/MetaSanity`
+  - `ln -s /path/to/MetaSanity/Accessories/* ~/bin/`
+
+## Compatibility
+The conda installation does not include PSortB installed by default. It provides (most of) the dependencies needed for users who have it installed locally.
+
+We provide a helper script `psortb-install.sh`, but it would need to be run using `sudo`, so we advise users to request help from their sysadmin prior to installation.
+Users will also need to set the required environment variables that are listed at the bottom of the script.
+
+## Usage
+Almost no changes are made to the usage of the program - users will continue to edit the `MetaSanity.py` script for third-party software, and will use this script to call the program.
+
+Prior to using MetaSanity, activate your conda environment:
+
+```shell
+conda activate MetaSanity
+```
+
+The `MetaSanity.py` script is available in the `build` directory:
+
+```shell
+/path/to/MetaSanity/build/MetaSanity.py [...] -c ... -d ...
+```
+
+
+## Your installation is complete
+
+---
 # Installation - Docker
 
 #### *GTDB-Tk r95 update!*

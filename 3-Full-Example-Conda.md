@@ -1,6 +1,6 @@
 This wiki page will provide an example use of **MetaSanity** to annotate a set of metagenome assembled genomes (MAGs). A more detailed description of how the genomes are processed can be found [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-1-Running-PhyloSanity/), [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-2-Running-FuncSanity/), and [here](https://cjneely10.github.io/posts/2019/10/MetaSanity-Demo-3-BioMetaDB/)
 
-This test dataset is packaged in the `ExampleSet` directory within the **MetaSanity** installation directory
+This test dataset is packaged in the `Example-Genomes-Set` directory within the **MetaSanity** installation directory
 
 Prior to running this example, ensure that your version of **MetaSanity** was installed successfully.
 
@@ -12,7 +12,11 @@ Prior to running this example, ensure that your version of **MetaSanity** was in
 
 ## PhyloSanity
 
-Ensure your MetaSanity `conda` environment is activated.
+Activate your MetaSanity `conda` environment:
+
+```shell
+conda activate MetaSanity
+```
 
 Create a project directory to house the results from your **MetaSanity** run. In this case, we will name it `ExampleRun`.
 Move into this directory and create a folder named `genomes`.
@@ -94,7 +98,7 @@ Flags can be modified, added, and deleted at any level based on the available fl
 
 Run **PhyloSanity** using the command:
 
-`MetaSanity -c PhyloSanity.ini -d genomes/ PhyloSanity`
+`MetaSanity -c PhyloSanity.ini -d genomes/ PhyloSanity -o out`
 
 ## FuncSanity
 
@@ -218,7 +222,7 @@ PATH = /path/to/virsorter
 
 Run **FuncSanity** using the command:
 
-`MetaSanity -c FuncSanity.ini -d genomes/ FuncSanity` 
+`MetaSanity -c FuncSanity.ini -d genomes/ FuncSanity -o out` 
 
 ## BioMetaDB quick demo
 The raw output from these pipelines is voluminous! However, [this blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Output/) 

@@ -1,9 +1,29 @@
 # Installation - Conda
 
+**MetaSanity** is now conda-installable and supports conda &ge; 4.1.3.
+
+---
+
+### Upgrading from MetaSanity 1.2.0 (Docker)
+
+If this is your first time installing MetaSanity, skip down to the **Install Environment** step below.
+
+Prior to installing the conda version, remove your previous **MetaSanity** installation.
+
+- Delete the `MetaSanity` directory and the database directory, if needed.
+- Delete the `metasanity_env` python virtual environment, if needed.
+- Remove the old symlinks to the `MetaSanity.py` script and the `MetaSanity/Accessories/` directory, if needed.
+- Delete the MetaSanity docker image.
+  - `docker image rm cjneely10/metasanity:v0.1.2`
+
+---
+
+## Install Environment
+
 Ensure you have the conda package `mamba` installed in your `(base)` environment:
 
 ```shell
-conda install mamba -n base -c conda-forge
+conda install mamba -n base -c conda-forge -y
 ```
 
 Run the following commands within a drive that has >120GB of storage space available:
@@ -19,7 +39,7 @@ mamba env create -f environment.yml
 The `MetaSanity.py` path is manually updated to match the user's likely system pathing. 
 Confirm that the `DOWNLOAD_DIRECTORY` variable on `line 29` is a valid location on your system.
 
-If you would like to use InterProScan, SignalP, or RNAmmer, ensure they are installed on your system. You do **not** need to provide their installation locations on `lines 38-42` (this step is reserved for Docker installation only).
+If you would like to use InterProScan-5.36-75.0, SignalP4.1, or RNAmmer1.2, ensure they are installed on your system. You do **not** need to provide their installation locations on `lines 38-42` (this step is reserved for Docker installation only).
 
 Should the install script fail at the virsorter db setup, comment out line and re-run setup script. User will need to manually download data via the virsorter documentation.
 

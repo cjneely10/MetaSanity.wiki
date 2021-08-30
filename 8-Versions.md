@@ -2,9 +2,14 @@
 
 Current Supported Version
 ======
-**MetaSanity v1.2.0**
+**MetaSanity v1.3.0**
 
-**MetaSanity** users are recommended to update their installation by downloading a new `install.py` script and running `python3 install.py` outside of their **MetaSanity** installation directory. See the the [installation wiki](https://github.com/cjneely10/MetaSanity/wiki/2-Installation) for more info.
+MetaSanity is migrating from Docker to the Conda environment! 
 
-Please note that users wishing to use an older version of MetaSanity must use the `install.py` script from the repository that they wish to install.
+Users are advised to update their installation to the current supported version.
+
+See the [installation instructions](https://github.com/cjneely10/MetaSanity/wiki/2-Installation) for more information.
+
+See the [Conda usage instructions](https://github.com/cjneely10/MetaSanity/wiki/3-Full-Example-Conda) for more information.
+
 

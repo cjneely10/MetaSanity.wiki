@@ -23,7 +23,7 @@ Move into this directory and create a folder named `genomes`.
 
 `mkdir ExampleRun && cd ExampleRun && mkdir genomes`
 
-Now, copy the files from the `ExampleSet` directory within your **MetaSanity** installation into the `genomes` directory.
+Now, copy the files from the `Example-Genomes-Set` directory within your **MetaSanity** installation into the `genomes` directory.
 Note that, while the results on this wiki page summarize the results of all 10 MAGs, you may wish to analyze a smaller number
 if you choose - simply copy a smaller subset of the files into your `genomes` directory.
 
@@ -223,6 +223,8 @@ PATH = /path/to/virsorter
 Run **FuncSanity** using the command:
 
 `MetaSanity -c FuncSanity.ini -d genomes/ FuncSanity -o out` 
+
+**Note that the `FuncSanity`output directory should be the same as the `PhyloSanity` output directory!**
 
 ## BioMetaDB quick demo
 The raw output from these pipelines is voluminous! However, [this blog post](https://cjneely10.github.io/posts/2019/10/MetaSanity-Output/) 

@@ -1,6 +1,6 @@
 # Installation - Conda
 
-**MetaSanity** is now conda-installable and supports `conda >= 4.10.3`.
+**MetaSanity** is now conda-installable and supports Conda &ge; 4.10.3.
 
 ---
 
@@ -20,20 +20,19 @@ Prior to installing the conda version, remove your previous **MetaSanity** insta
 
 ## Install Environment
 
+Your system must support `wget`.
+
 Ensure you have the conda package `mamba` installed in your `(base)` environment:
 
 ```shell
 conda install mamba -n base -c conda-forge -y
 ```
 
-Run the following commands within a drive that has >120GB of storage space available. 
-
-Your system must support `wget`.
+From within your `(base)` environment and within a drive that has >120GB of storage space available, run the following commands:
 
 ```shell
 git clone https://github.com/cjneely10/MetaSanity.git
 cd MetaSanity
-git checkout v1.3.0
 mamba env create -f environment.yml
 ./conda-install.sh
 ```
@@ -41,13 +40,12 @@ mamba env create -f environment.yml
 The `MetaSanity.py` path is manually updated to match the user's likely system pathing. 
 Confirm that the `DOWNLOAD_DIRECTORY` variable on `line 29` is a valid location on your system.
 
+Your `~/.bashrc` file will be updated with the value `GTDBTK_DATA_PATH`. **You must restart your bash session for these changes to take effect.**
+
 ## Download recommended programs (as desired)
 **MetaSanity** can integrate additional software into its pipeline. However, 
 
 **Some optional programs in MetaSanity require users to accept additional academic license agreements.**
-
-These programs also require additional information about the Docker environment through which they will be called in **MetaSanity**.
-Follow the instructions below to configure these programs' binaries.
 
 - [SignalP4.1](http://www.cbs.dtu.dk/cgi-bin/sw_request?signalp+4.1) may optionally be installed.
     - SignalP is used in the annotation pipeline with PSORTb to predict the presence of signal peptides. If it is not included, some extracellular assignments may be missed.
@@ -63,14 +61,6 @@ Follow the instructions below to configure these programs' binaries.
     - Optional Panther database download instructions are available [here](https://github.com/ebi-pf-team/interproscan/wiki/HowToDownload).
     - The precalculated match lookup is not supported. Change the line 239 in `interproscan.properties` to be `precalculated.match.lookup.service.url=`, or include the flag `--disable-precalc` when incorporating InterProScan in the **FuncSanity** workflow.
 
-## Compatibility
-The conda installation does not include PSortB installed by default. It provides (most of) the dependencies needed for users who have it installed locally.
-
-We provide a helper script `psortb-install.sh`, but it would need to be run using `sudo`, so we advise users to request help from their sysadmin prior to installation.
-Users will also need to set the required environment variables that are listed at the bottom of the script.
-
-**MetaSanity v1.3.0** incorporates VirSorter2.2.3 into its pipeline, which provides output in a different format than in previous versions.
-
 ### (optional) Make **MetaSanity** callable
 
 **MetaSanity** is run using the `MetaSanity.py` script located at `build` folder of your installation directory. 
@@ -84,3 +74,13 @@ ln -s /path/to/MetaSanity/Accessories/* ~/bin/
 
 
 ## Your installation is complete
+
+---
+
+## Compatibility
+The conda installation does not include PSortB installed by default. It provides (most of) the dependencies needed for users who have it installed locally.
+
+We provide a helper script `psortb-install.sh`, but it would need to be run using `sudo`, so we advise users to request help from their sysadmin prior to installation.
+Users will also need to set the required environment variables that are listed at the bottom of the script.
+
+**MetaSanity v1.3.0** incorporates VirSorter2.2.3 into its pipeline, which provides output in a different format than in previous versions.

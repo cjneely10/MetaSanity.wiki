@@ -2,19 +2,19 @@
 to structurally and functionally annotate contig data.
 
 ## Rationale
-**PhyloSanity** uses a [config file](#func-config) and a [type file](#func-type) to run its analysis. Its pipeline is generated from the following programs:
+**FuncSanity** uses a [config file](#func-config) and a [type file](#func-type) to run its analysis. Its pipeline is generated from the following programs:
 
 ### Prodigal v2.6.3
 
 Prodigal is used to search for ORFs within the user-provided contigs. Predicted proteins are used in the downstream annotation analysis.
 
-### PROKKA v1.13.3
+### PROKKA v1.13.3(Docker)/v1.14.6(Conda)
 
 PROKKA provides whole genome annotation of the microbial genomes. Users may incorporate PROKKA annotations into their Prodigal gene calls, or may choose to use PROKKA gene calls in all downstream analyses. RNAMMER 1.2 can be optionally integrated to detect rRNA sequences instead of Barrnap, which is packaged with Prokka. Please see our note about RNAmmer and installation of this program. SignalP4.1 may also be installed as part of the PROKKA annotation pipeline.
 
 This analysis is optional. To remove it, comment out the `[PROKKA]` section of the config file. 
 
-### KEGG Pathway annotation
+### KEGG Pathway annotation 1.3.0
 
 KofamScan assigns KO numbers to predicted coding sequences. This information is fed into KEGG-Decoder v.1.0.10 to determine completeness of certain predetermined metabolic pathways.
 
@@ -26,7 +26,7 @@ InterProScan allows for customizable protein domain identification.
 
 This analysis is optional. To include it, un-comment the `[INTERPROSCAN]` section of the config file.
 
-### VirSorter v1.0.5
+### VirSorter v1.0.5(Docker)/v2.2.3(Conda)
 
 VirSorter predicts viral signatures. Contigs with a predicted viral signature are stored. VirSorter provides phage and prophage predictions with varying confidence levels.
 
@@ -111,40 +111,43 @@ values accordingly.
 By default, the sections corresponding to SignalP, PSORTb, and InterProScan are commented out (see below) and will not run.
 If we wish to incorporate these analyses, we can uncomment these sections from the config file.
 
-- Location: `Config/Docker(or SourceCode)/FuncSanity.ini`
-<pre><code># Default config file for running the FuncSanity pipeline
-# DO NOT edit any PATH, DATA, or DATA_DICT variables
+- Location (Conda): `MetaSanity/build/Config/Conda/PhyloSanity.ini`
+- Location (Docker): `Config/Docker(or SourceCode)/FuncSanity.ini`
+<pre><code># Conda/FuncSanity.ini
+# Default config file for running the FuncSanity pipeline
 # Users are recommended to edit copies of this file only
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # The following **MUST** be set
 
 [PRODIGAL]
-PATH = /usr/bin/prodigal
+PATH = prodigal
 -p = meta
 FLAGS = -m
 
 [HMMSEARCH]
-PATH = /usr/bin/hmmsearch
+PATH = hmmsearch
 -T = 75
 
 [HMMCONVERT]
-PATH = /usr/bin/hmmconvert
+PATH = hmmconvert
 
 [HMMPRESS]
-PATH = /usr/bin/hmmpress
+PATH = hmmpress
 
 [BIOMETADB]
+PATH = dbdm
 --db_name = MSResults
 FLAGS = -s
 
 [DIAMOND]
-PATH = /usr/bin/diamond
+PATH = diamond
+--threads = 1
 
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# The following sections may optionally be set
-# Ensure that the entire section is valid,
+# The following pipe sections may optionally be set
+# Ensure that the entire pipe section is valid,
 # or deleted/commented out, prior to running pipeline
 
 
@@ -152,55 +155,53 @@ PATH = /usr/bin/diamond
 # Peptidase annotation
 
 [CAZY]
-DATA = /home/appuser/Peptidase/dbCAN-fam-HMMs.txt
+DATA = /path/to/peptidase/dbCAN-fam-HMMs.txt
 
 [MEROPS]
-DATA = /home/appuser/Peptidase/MEROPS.pfam.hmm
-DATA_DICT = /home/appuser/Peptidase/merops-as-pfams.txt
+DATA = /path/to/peptidase/MEROPS.pfam.hmm
+DATA_DICT = /path/to/peptidase/merops-as-pfams.txt
 
-# [SIGNALP]
-# PATH = /home/appuser/signalp/signalp
+#[SIGNALP]
+#PATH = /path/To/signalp
 
-# [PSORTB]
-# PATH = /usr/bin/psortb
+#[PSORTB]
+#PATH = /path/To/psortb
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # KEGG pathway annotation
 
 [KOFAMSCAN]
-PATH = /usr/bin/kofamscan
+PATH = exec_annotation
+FLAGS = -p,/path/to/kofamscan/profiles,-k,/path/to/kofamscan/ko_list
 --cpu = 1
 
 [BIODATA]
-PATH = /home/appuser/BioData/KEGGDecoder
+PATH = KEGG-decoder
+--vizoption = interactive
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # PROKKA
 
 [PROKKA]
-PATH = /usr/bin/prokka
-FLAGS = --addgenes,--addmrna,--usegenus,--metagenome,--force
+PATH = prokka
+FLAGS = --addgenes,--addmrna,--usegenus,--metagenome,--rnammer
 --evalue = 1e-10
 --cpus = 1
 
-# # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-# # InterproScan
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+# InterproScan
 
-# [INTERPROSCAN]
-# PATH = /usr/bin/interproscan
-# # Do not remove this next flag
-# --tempdir = /home/appuser/interpro_tmp
-# --applications = TIGRFAM,SFLD,SMART,SUPERFAMILY,Pfam,ProDom,Hamap,CDD,PANTHER
-# --cpu = 1
-# FLAGS = --goterms,--iprlookup,--pathways
+#[INTERPROSCAN]
+#PATH = /path/To/interproscan.sh
+#--applications = TIGRFAM,SFLD,SMART,SUPERFAMILY,Pfam,ProDom,Hamap,CDD,PANTHER
+#FLAGS = --goterms,--iprlookup,--pathways
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 # VirSorter
 
 [VIRSORTER]
-PATH = /home/appuser/virsorter-data
---db = 2
---ncpu = 1</code></pre>
+PATH = /path/to/virsorter
+--user = UID-of-user-from-etc/passwd-file</code></pre>
 
 - General Notes
     - Depending on the number of genomes, the completion time for this pipeline can vary from several hours to several days.

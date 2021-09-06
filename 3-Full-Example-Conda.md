@@ -103,6 +103,9 @@ Run **PhyloSanity** using the command:
 ## FuncSanity
 
 ### Annotate the genome set with **FuncSanity**
+
+PhyloSanity must be completed before completing FuncSanity.
+
 As with **PhyloSanity**, **FuncSanity** requires a folder of genomes/MAGs and a config file. Its analysis assumes that all
 FASTA files represent gram negative bacteria. **PhyloSanity** can determine if archaea are present, but membrane types must
 be provided by the user in the form of a type file.

@@ -3,7 +3,7 @@
 ## Rationale
 **PhyloSanity** uses a [config file](#phylo-config) to run its analysis. Its pipeline is generated from the following programs:
 
-### CheckM v1.0.18
+### CheckM v1.0.18(Docker)/v1.1.3(Conda)
 
 The `lineage_wf` workflow in CheckM describes the estimated completion and contamination for each genome. Biological domain is also predicted.
 
@@ -11,7 +11,7 @@ The `lineage_wf` workflow in CheckM describes the estimated completion and conta
 
 Genomes are compared against each other for average nucleotide identity (ANI).
 
-### GTDBtk v.0.3.2
+### GTDBtk v.0.3.2(Docker)/v1.6.0(Conda)
 
 The `classify_wf` of GTDBtk determines phylogeny up to the species level. **PhyloSanity** can optionally omit GTDB-Tk. 
 Comment out the entire `[GTDBTK]` section to remove this step from your analysis (see more below).
@@ -60,7 +60,8 @@ The **PhyloSanity** default config file allows program-level flags to be passed.
 `IS_CONTAMINATED` defines the inclusive maximum value to determine if a genome is contaminated, based on CheckM. 
 
 
-- Location: `Config/Docker(or SourceCode)/PhyloSanity.ini`
+- Location (Conda): `MetaSanity/build/Config/Conda/PhyloSanity.ini`
+- Location (Docker): `Config/Docker(or SourceCode)/PhyloSanity.ini`
 <pre><code># Default config file for running the FuncSanity pipeline
 # DO NOT edit any PATH, DATA, or DATA_DICT variables
 # Users are recommended to edit copies of this file only
@@ -69,16 +70,14 @@ The **PhyloSanity** default config file allows program-level flags to be passed.
 # The following **MUST** be set
 
 [CHECKM]
-PATH = /usr/local/bin/checkm
-# Do not remove this next flag
---tmpdir = /home/appuser/tmp_dir
+PATH = checkm
 --aai_strain = 0.95
 -t = 1
 --pplacer_threads = 1
 FLAGS = --reduced_tree
 
 [FASTANI]
-PATH = /usr/bin/fastANI
+PATH = fastANI
 --fragLen = 1500
 
 [BIOMETADB]
@@ -103,7 +102,7 @@ IS_CONTAMINATED = 5
 # Phylogeny prediction
 
 [GTDBTK]
-PATH = /usr/local/bin/gtdbtk
+PATH = gtdbtk
 --cpus = 1</code></pre>
     
 ## Simple Usage

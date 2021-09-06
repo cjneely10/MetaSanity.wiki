@@ -1,19 +1,15 @@
 Run into some trouble? This wiki page describes some common issues that may occur when using **MetaSanity**.
 
-### Q: How do I update **MetaSanity**?
-Download the updated `install.py` script:
+### Q: I am upgrading from the Docker installation to the Conda installation. What do I need to know?
 
-`wget https://raw.githubusercontent.com/cjneely10/MetaSanity/master/install.py -O install.py`
+A: **MetaSanity will no longer provide updates to its Docker installation. Users are encouraged to update their version.**
 
-Move this script to the directory containing your MetaSanity installation.
+See the [installation instructions](https://github.com/cjneely10/MetaSanity/wiki/2-Installation-Conda) for more information on installing/updating your **MetaSanity** installation.
 
-<pre><code>installation_location/
-    MetaSanity/
-    install.py</code></pre>
+The Conda version of **MetaSanity** includes several updates to dependency programs.
+PSortB is no longer packaged with **MetaSanity**. Users will need to download this software if they wish to use it.
 
-MetaSanity v1.1.1 update and onward will retain data directories that were provided in the prior installation. Check your new `MetaSanity.py` script to ensure that the locations match the former script, which has been renamed to `MetaSanity.py.prior`.
-
-Run the install script from the python environment in which you first installed **MetaSanity** by using `python3 install.py` for the Docker installation, or `python3 install.py -s sourcecode_installation` for the source code installation.
+However, **MetaSanity's** core functionality remains unchanged.
 
 ### Q: Why does the program seem to stall during the initial sequence reformatting?
 

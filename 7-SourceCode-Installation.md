@@ -1,3 +1,8 @@
+## This page describes the build process for the deprecated Docker source code version.
+Users should check out the [Conda installation instructions](https://github.com/cjneely10/MetaSanity/wiki/2-Installation-Conda) for more information about downloading **MetaSanity** to their system.
+
+---
+
 **MetaSanity** is available for download as a source code version. The source code works with existing installations of the program dependencies, and thus is most useful for users working on systems on which most or all are already installed.
 
 ## Installation - Source Code

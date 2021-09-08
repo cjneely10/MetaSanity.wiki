@@ -37,6 +37,8 @@ mamba env create -f environment.yml
 ./conda-install.sh
 ```
 
+If you do not see the "Your installation is complete" message, there was an error in the installation.
+
 The `MetaSanity.py` path is manually updated to match the user's likely system pathing. 
 Confirm that the `DOWNLOAD_DIRECTORY` variable on `line 29` is a valid location on your system.
 

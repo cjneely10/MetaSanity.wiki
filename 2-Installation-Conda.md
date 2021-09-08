@@ -39,8 +39,7 @@ mamba env create -f environment.yml
 
 If you do not see the "Your installation is complete" message, there was an error in the installation.
 
-The `MetaSanity.py` path is manually updated to match the user's likely system pathing. 
-Confirm that the `DOWNLOAD_DIRECTORY` variable on `line 29` is a valid location on your system.
+After installation, a system-specific version of `MetaSanity.py` will be created in the `build` directory.
 
 Your `~/.bashrc` file will be updated with the value `GTDBTK_DATA_PATH`. **You must restart your bash session for these changes to take effect.**
 

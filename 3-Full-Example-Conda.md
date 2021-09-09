@@ -117,7 +117,7 @@ generate the type-file `typefile.list` by using: `generate-typefile.py MSResults
 
 Copy the template `FuncSanity.ini` file from the **MetaSanity** installation location into the project directory.
 
-`cp /path/to/MetaSanity/Config/Conda/FuncSanity.ini ./`
+`cp /path/to/MetaSanity/build/Config/Conda/FuncSanity.ini ./`
 
 The config file `FuncSanity.ini` can be used as-is; however, users may add additional flags or edit existing flags as needed. 
 Again, we'll edit the config file using `nano FuncSanity.ini`. For reference, the file `Complete-FuncSanity.ini` in the project package 

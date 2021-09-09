@@ -40,6 +40,7 @@ mamba env create -f environment.yml
 If you do not see the "Your installation is complete" message, there was an error in the installation.
 
 After installation, a system-specific version of `MetaSanity.py` will be created in the `build` directory.
+There will also be a `databases` directory present in the installation directory that contains the databases required to run MetaSanity.
 
 Your `~/.bashrc` file will be updated with the value `GTDBTK_DATA_PATH`. **You must restart your bash session for these changes to take effect.**
 
